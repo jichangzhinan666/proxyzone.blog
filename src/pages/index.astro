@@ -1,0 +1,162 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import ProxyDiagram from '../components/ProxyDiagram.astro';
+import Timeline from '../components/Timeline.astro';
+import Faq from '../components/Faq.astro';
+import BrandCard from '../components/BrandCard.astro';
+import { brands, picks, lowestMonthly, refundLabel, traffic, yuan, lastChecked } from '../lib/brands';
+import { sortedEvents, eventYear } from '../data/events';
+import { tools, platforms, TOOLS_CHECKED } from '../data/tools';
+import { SITE, iso, zhDate } from '../lib/site';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const quota: Record<string, number> = { '2026': 4, '2025': 2, '2024': 1, '2023': 1 };
+const recent = sortedEvents.filter((e) => (quota[eventYear(e)] ?? 0) > 0 && quota[eventYear(e)]-- > 0);
+const n = brands.length;
+const topicCount = (await getCollection('topics')).length;
+const newsCount = (await getCollection('news')).length;
+const monthly = brands.map((b) => lowestMonthly(b).amount);
+const [lowPrice, highPrice] = [yuan(Math.min(...monthly)), yuan(Math.max(...monthly))];
+const firstYear = eventYear(sortedEvents.at(-1)!);
+const entries = [
+  { href: '/airports/', t: '挑机场', d: `${n} 家品牌，入门月付 ${lowPrice} 到 ${highPrice}，可按平台、价格和付款周期筛选` },
+  { href: '/proxy-tools/', t: '选客户端', d: `${tools.length} 款代理工具，标明适用系统、最近版本和是否支持 Clash 配置` },
+  { href: '/guides/', t: '弄懂概念', d: `${topicCount} 个专题和 ${guides.length} 篇指南，讲清代理、VPN、机场与节点` },
+  { href: '/chronicle/', t: '看行业变化', d: `${firstYear} 年至今 ${sortedEvents.length} 条事件，附原始来源，另有 ${newsCount} 篇解读` },
+];
+const faqs = [
+  { q: '网络代理是什么？', a: '它是位于你和目标网站之间的中间节点，替你建立连接并转发数据。它会改变访问路径，但不自动带来匿名、加密或更快的速度。', href: '/proxy/', link: '了解原理与类型' },
+  { q: '代理和 VPN 是一回事吗？', a: '不是。代理通常按连接或应用转发，VPN 在网络层建立虚拟接口，多用于接管整台设备或访问内网。部分代理客户端也会调用系统的 VPN 接口，容易混淆。', href: '/guides/vpn-vs-proxy/', link: '查看对照表' },
+  { q: '机场和 Clash 是什么关系？', a: '机场是出售节点订阅的服务商，Clash 类软件是使用这些节点的客户端。两者由不同的人开发和运营，可以分开更换。', href: '/clash-airports/', link: '查看兼容情况' },
+  { q: '节点的延迟和带宽怎么看？', a: '延迟以毫秒计，影响响应快慢；带宽以 Mbps 或 MB/s 计，影响下载速度。两者不能换算，单次测试也不能代表长期稳定性。', href: '/guides/latency-throughput-stability/', link: '学习自测方法' },
+  { q: '免费节点有哪些风险？', a: '多数免费节点查不到运营者，可能记录访问域名、改写未加密内容或随时失效。不要用它登录邮箱、支付和工作账号。', href: '/free-nodes/', link: '检查来源的方法' },
+  { q: '怎样核实套餐价格？', a: '以品牌结算页显示的实付金额为准，同时确认周期、流量刷新日与优惠码限制。本站价格附有核实日期，日期之后可能已经调整。', href: '/guides/choose-proxy-service/', link: '付款前核对清单' },
+  { q: '本站的推荐如何排序？', a: '前三家由编辑指定，依次是灵动云、暮光加速、微风网络，不是测试得分。其余品牌按资料导入顺序排列，不代表名次。所有品牌与本站均为推广合作关系。', href: '/disclosure/', link: '阅读推广关系声明' },
+];
+const scenes = [
+  { t: '想花最少的钱试一个月', d: '按真实月付金额排序，不用年付折算价。', href: '/airports/?sort=price', l: '按最低月付排序' },
+  { t: '用得少，只要一条备用线路', d: '看年付小包，注意每月只有几十 GB，且要一次付清。', href: '/airports/?sort=annual', l: '按年付总额排序' },
+  { t: '多人共用，流量很大', d: '从单档最大流量看起，再核对设备数和每 GB 单价。', href: '/airports/?sort=traffic', l: '按最大流量排序' },
+  { t: '用量不固定', d: '流量包不会每月清零，单价高于周期套餐。', href: '/airports/?period=不过期流量包', l: '有不过期流量包的品牌' },
+  { t: '使用 Linux 桌面', d: '先看官方客户端是否支持，也可改用通用客户端。', href: '/airports/?platform=Linux', l: '支持 Linux 的品牌' },
+  { t: '在意连接稳定', d: '没有品牌能保证所有网络都稳定。先了解线路，再用月付自测晚高峰。', href: '/nodes/', l: '线路与稳定性说明' },
+];
+const desc = `代理专区整理网络代理原理、代理工具、VPN 选购、Clash 机场与机场节点知识，并以 ${n} 家品牌档案、来源记录和年度观察帮助读者进行比较。`;
+---
+<Base title="代理专区 ProxyZone｜网络代理资讯、机场推荐与年度观察" description={desc} schema={[
+  { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: '代理专区', alternateName: 'ProxyZone', inLanguage: 'zh-CN', publisher: { '@id': `${SITE.url}/#org` } },
+  { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: '代理专区 ProxyZone', url: `${SITE.url}/`, logo: `${SITE.url}/icon-512.png` },
+]}>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="kicker">网络代理 · 行业观察</p>
+        <h1>网络代理资讯、<br />机场推荐与年度观察</h1>
+        <p class="sub">付款之前，先看清价格、流量、退款规则和客户端是否兼容。这里整理了 {n} 家机场的套餐档案，也解释代理、VPN、Clash 与节点各自负责什么，帮你判断需要哪一种。</p>
+        <div class="hero-cta"><a class="btn solid" href="/airports/">浏览机场品牌库</a><a class="btn" href="/proxy/">认识网络代理</a></div>
+        <ul class="entries">{entries.map((x) => <li><a href={x.href}>{x.t}</a><span>{x.d}</span></li>)}</ul>
+        <p class="small muted">品牌资料最近核实于 {zhDate(lastChecked)}。收录品牌与本站均为推广合作关系，<a href="/disclosure/">查看声明</a>。</p>
+      </div>
+      <div class="hero-plate"><img decoding="async" src="/hero-network.svg" width="760" height="760" alt="版画风格的抽象地球与网络节点连线，仅作装饰，不对应真实节点位置" /></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split reveal">
+      <div>
+        <h2>先分清代理、VPN、机场和 Clash</h2>
+        <p style="margin:14px 0 20px">代理是一种由中间层转发请求的访问方式。它牵涉的是连接路径、访问控制和信任关系，效果取决于协议、配置和运营者。</p>
+        <dl class="terms">
+          <div><dt>正向代理</dt><dd>代表访问者去连接目标，机场节点属于这一类。</dd></div>
+          <div><dt>反向代理</dt><dd>代表网站接待访问者，CDN 是常见例子。</dd></div>
+          <div><dt>VPN</dt><dd>在网络层建立虚拟连接，常用于整台设备或访问内网。</dd></div>
+          <div><dt>机场</dt><dd>出售节点订阅的服务商，这是中文社群的叫法。</dd></div>
+          <div><dt>Clash</dt><dd>管理规则与节点的客户端，本身不提供节点。</dd></div>
+        </dl>
+        <div class="hero-cta"><a class="btn" href="/proxy/">网络代理是什么</a><a class="btn" href="/nodes/">机场节点知识</a></div>
+      </div>
+      <ProxyDiagram />
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="band-head"><div><h2>编辑精选</h2><p>三家由编辑指定优先展示，顺序不等于测试得分。三家与本站均为推广合作关系。</p></div><a href="/methodology/">推荐依据</a></div>
+      <div class="picks">
+        {picks.map((b, i) => <BrandCard brand={b} index={i} variant="feature" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head"><div><h2>{n} 家品牌档案总览</h2><p>最低月付是真实的单月付款额。不同流量和周期的套餐不能直接按价格排名，完整字段见各档案。最右列是推广链接，通过它购买，本站可能获得佣金。</p></div><a href="/compare/">选 2 到 4 家并排对比</a></div>
+      <form class="filters" action="/airports/" method="get" style="margin-bottom:18px">
+        <div class="row">
+          <label class="field grow">搜索品牌、线路或协议<input type="search" name="q" placeholder="例如 IEPL、Trojan、唯兔云" /></label>
+          <label class="field">最低月付<select name="price"><option value="">不限</option><option value="20">¥20 及以下</option><option value="25">¥25 及以下</option><option value="over">高于 ¥25</option></select></label>
+          <label class="field">平台<select name="platform">{['Windows', 'macOS', 'Android', 'iOS', 'Linux', '路由器'].map((p) => <option value={p}>{p}</option>)}</select></label>
+          <button class="btn solid" type="submit">在品牌库中筛选</button>
+        </div>
+      </form>
+      <div class="scroll" tabindex="0" role="region" aria-label="品牌档案总览表，可横向滚动">
+        <table class="grid-table ledger">
+          <thead><tr><th scope="col">品牌</th><th scope="col">最低月付</th><th scope="col">该档流量</th><th scope="col">节点数</th><th scope="col">协议</th><th scope="col">退款</th><th scope="col">核实日期</th><th scope="col">推广链接</th></tr></thead>
+          <tbody>{brands.map((b) => { const low = lowestMonthly(b); return (
+            <tr><th scope="row"><a href={`/airports/${b.slug}/`}>{b.displayName}</a></th><td>{yuan(low.amount)}</td><td>{traffic(low.plan)}</td><td>{b.nodeTotal}</td><td>{b.protocols.join('、')}</td><td>{refundLabel[b.ed.refund]}</td><td>{b.evidence.checkedAt}</td><td><a class="btn sm" href={b.affiliateUrl} target="_blank" rel="sponsored nofollow noopener" aria-label={`前往${b.displayName}（推广链接，新标签页打开）`}>前往购买</a></td></tr>
+          ); })}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <div class="band-head"><div><h2>年度观察</h2><p>此处为近几年的节选，全部 {sortedEvents.length} 条都附来源与复核日期。想先看结论，可以读<a href="/chronicle/2026/">2026 年度综述</a>。</p></div><a class="btn" href="/chronicle/">打开完整年度档案</a></div>
+      <Timeline events={recent} heading="h3" id="home" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head"><div><h2>代理工具目录</h2><p>客户端负责连接，不包含节点。以下链接都指向官方项目页或应用商店，版本核对于 {zhDate(TOOLS_CHECKED)}。</p></div><a href="/proxy-tools/">查看维护状态与说明</a></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="代理工具按平台分类，可横向滚动">
+        <table class="grid-table">
+          <thead><tr><th scope="col">工具</th>{platforms.map((p) => <th scope="col">{p}</th>)}<th scope="col">读取 Clash 配置</th></tr></thead>
+          <tbody>{tools.map((t) => <tr><th scope="row"><a href={t.url} rel="noopener">{t.name}</a></th>{platforms.map((p) => <td>{t.platforms.includes(p) ? '支持' : <span class="muted" aria-label="未列出">–</span>}</td>)}<td>{t.clashConfig ? '是' : '否'}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="band-head"><div><h2>先读懂，再选择</h2><p>每篇文章回答一个具体问题，并列出参考来源。</p></div><a href="/guides/">全部知识文章</a></div>
+      <div class="stories">
+        {guides.slice(0, 6).map((g) => (
+          <article class="story reveal"><h3><a href={`/guides/${g.id}/`}>{g.data.title}</a></h3><p>{g.data.question}</p><p class="small">{g.data.category}，发布于 {iso(g.data.published)}，来源 {g.data.sources.length} 处</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head"><div><h2>按你的情况开始</h2><p>没有一家服务适合所有人。从最在意的条件进入筛选。</p></div></div>
+      <ul class="scenes">{scenes.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p><a href={s.href}>{s.l}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap"><div class="band-head"><div><h2>常见问题</h2></div></div><Faq items={faqs} /></div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head"><div><h2>作者编辑</h2><p>谁在整理这些资料，按什么原则写。</p></div></div>
+      <AuthorCard />
+    </div>
+  </section>
+</Base>

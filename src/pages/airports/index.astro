@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import BrandLibrary from '../../components/BrandLibrary.astro';
+import Faq from '../../components/Faq.astro';
+import { brands, picks, lastChecked, lowestMonthly, yuan } from '../../lib/brands';
+import { SITE, zhDate } from '../../lib/site';
+const prices = brands.map((b) => lowestMonthly(b).amount);
+const noRefund = brands.filter((b) => b.ed.refund === 'no').map((b) => b.displayName);
+---
+<Base title="2027 机场推荐与品牌资料库" og="airports" crumbs={[{ label: '机场推荐' }]}
+  description={`面向 2027 年选购的机场推荐与 ${brands.length} 家品牌资料：真实月付价、流量、线路、客户端、退款说明与核实日期，可按价格、平台和周期筛选，并标明推广关系。`}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>机场推荐与品牌资料库</h1>
+      <p>收录 {brands.length} 家代理订阅服务，最低月付从 {yuan(Math.min(...prices))} 到 {yuan(Math.max(...prices))}。「2027」指选购年份，价格与规则最近核实于 {zhDate(lastChecked)}，不是对 2027 年表现的预测。</p>
+      <p class="byline"><span>作者：<a href="/author/">{SITE.byline}</a></span><span>发布：{SITE.published}</span><span><a href="/changelog/">更新记录</a></span></p>
+    </header>
+    <p class="notice" style="margin-bottom:28px">本页品牌与本站均为推广合作关系，通过链接购买，本站可能获得佣金。编辑精选的顺序由编辑指定，不是测试排名；按价格等数值排序时，精选品牌不会被强制置顶。<a href="/disclosure/">查看完整声明</a></p>
+    <h2 class="vh">品牌列表</h2>
+    <BrandLibrary />
+
+    <section class="band prose" style="max-width:820px">
+      <h2>三家编辑精选的理由</h2>
+      <ul>{picks.map((b) => <li><a href={`/airports/${b.slug}/`}>{b.displayName}</a>：{b.ed.pick!.reason}</li>)}</ul>
+      <h2>怎样使用这份名单</h2>
+      <p>先用平台和付款方式排除不合适的，再把剩下的 2 到 4 家放进<a href="/compare/">对比工具</a>。卡片上的「最低月付」只统计可随时购买的常规月付档，不含节假日限时档，也没有把年付除以 12。</p>
+      <p>退款状态分三类。「写明可申请」表示资料中有明确的退款说法，仍需符合品牌条款。「需先问客服」表示没有公开的固定规则。「不支持退款」目前有{noRefund.join('、')}，首单应按不可退的支出来决定金额。</p>
+      <h2>为什么没有评分和星级</h2>
+      <p>现有测试记录来自不同时间、地点和方法，有些只有延迟，没有带宽，无法算出公平的总分。因此本站只列出事实字段和测试条件，不给综合分数。评估口径见<a href="/methodology/">资料与评估方法</a>。</p>
+    </section>
+    <section style="padding-bottom:20px">
+      <h2 style="margin-bottom:18px">选购常见问题</h2>
+      <Faq items={[
+        { q: '机场第一次买应该选月付还是年付？', a: '月付。先在自己的网络和常用时段用满一个月，再考虑更长周期。多数品牌的退款需要与客服确认，年付的试错成本更高。', href: '/guides/choose-proxy-service/', link: '完整选购步骤' },
+        { q: '最低月付最便宜的就最值得买吗？', a: '不一定。还要看该档流量、线路是否为专线、退款规则和客服时间。例如梯子云 ¥25 的初阶档是基础中转线路，与其他品牌的专线入门档不能直接比价。' },
+        { q: '资料里的线路和节点数经过测试吗？', a: '没有。线路、节点数量、流媒体与 AI 支持都是品牌标注，由站长核对资料后录入。少数品牌附有站长提供的测速图，档案页会列出条件和局限。' },
+      ]} />
+    </section>
+  </div>
+</Base>

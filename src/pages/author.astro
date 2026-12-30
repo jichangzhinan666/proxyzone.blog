@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { author } from '../data/author';
+import { changes } from '../data/changelog';
+import { sortedEvents } from '../data/events';
+import { brands } from '../lib/brands';
+import { SITE, abs, iso, zhDate } from '../lib/site';
+import { person } from '../lib/schema';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const news = (await getCollection('news')).sort((a, b) => b.data.eventDate.localeCompare(a.data.eventDate));
+const topics = await getCollection('topics');
+const works = [
+  { id: 'w-news', title: '资讯解读', all: '/news/', label: '全部资讯', items: news.map((n) => ({ href: `/news/${n.id}/`, t: n.data.title, m: `事件日期 ${zhDate(n.data.eventDate)}` })) },
+  { id: 'w-guides', title: '知识文章', all: '/guides/', label: '全部知识文章', items: guides.map((g) => ({ href: `/guides/${g.id}/`, t: g.data.title, m: `${g.data.category}，发布于 ${iso(g.data.published)}` })) },
+  { id: 'w-topics', title: '专题指南', all: '/guides/', label: '按专题查阅', items: topics.map((t) => ({ href: `/${t.id}/`, t: t.data.title, m: `发布于 ${iso(t.data.published)}` })) },
+];
+const toc = [['me', '我的从业经历'], ['why', '为什么创立代理专区'], ['view', '我怎样看待机场推荐'], ['duty', '我负责哪些内容'], ['rules', '我的编辑原则'], ['start', '给第一次选购的读者'], ['plan', '2027 年的更新计划'], ['works', '署名内容与更新']];
+const desc = `啊旺是代理专区 ProxyZone 的创立者与内容编辑，来自中国，有 ${author.years} 年网络代理从业经验。本页介绍作者的经历、编辑原则，以及全部署名文章和资料更新。`;
+---
+<Base title="作者编辑：啊旺，网络代理顾问" description={desc} crumbs={[{ label: '作者编辑' }]}
+  schema={[{ '@type': 'ProfilePage', name: `作者编辑：${author.name}`, url: abs(author.href), inLanguage: 'zh-CN', dateCreated: '2026-12-30', dateModified: '2026-12-30', mainEntity: { ...person, description: author.short, knowsAbout: author.focus, worksFor: { '@type': 'Organization', name: `${SITE.name} ${SITE.en}`, url: `${SITE.url}/` } } }]}>
+  <div class="wrap">
+    <header class="page-head author-head">
+      <span class="avatar big" aria-hidden="true"><b>旺</b></span>
+      <div><h1>作者编辑：{author.name}</h1><p>{author.tagline}</p></div>
+    </header>
+    <dl class="author-facts">
+      <div><dt>身份</dt><dd>{author.job}，{author.role}</dd></div>
+      <div><dt>从业经验</dt><dd>{author.years} 年，来自{author.from}</dd></div>
+      <div><dt>关注领域</dt><dd>{author.focus.join('、')}</dd></div>
+      <div><dt>商业关系</dt><dd>收录品牌均为推广合作，见<a href="/disclosure/">声明</a></dd></div>
+    </dl>
+    <div class="reading">
+      <article class="prose" id="bio">
+        <h2 id="me">我的从业经历</h2>
+        <p>大家好，我是啊旺，来自中国，是一名拥有 5 年从业经验的网络代理顾问，也是代理专区（ProxyZone）的创立者和内容编辑。</p>
+        <p>在长期从事网络代理咨询工作的过程中，我积累了机场服务、VPN、网络节点、客户端兼容性、订阅服务和网络线路等方面的经验与心得。这几个方面互相牵连：套餐决定每月能用多少流量，线路影响晚高峰的表现，客户端决定订阅能否顺利导入。只盯着其中一项，很容易买到价格合适、用起来却不合适的服务。</p>
+
+        <h2 id="why">为什么创立代理专区</h2>
+        <p>创立代理专区的初衷，是希望通过这个博客，把我在网络代理领域积累的知识与经验分享给更多读者，帮助大家了解不同机场品牌的服务定位、套餐价格、线路特点、适用人群以及潜在风险。</p>
+        <p>这个领域的信息并不少，难的是核对。月付、年付和流量包的价格混在一起，「不限速」「全专线」之类的说法常常没有附上条件。刚接触的人可能还没分清机场、客户端和节点，就已经走到了付款页面。代理专区想补上这一段：先讲明白概念，再把价格、流量和退款条件整理到一处，最后才讨论选哪一家。</p>
+
+        <h2 id="view">我怎样看待机场推荐</h2>
+        <p>我始终认为，机场推荐不应该仅仅停留在品牌排名和价格比较，更应该帮助读者理解自身需求，从众多网络代理服务中找到适合自己的选择。同一款套餐，对每天看视频的人可能不够用，对偶尔查资料的人又可能太多。</p>
+        <p>所以在看品牌之前，我建议先回答四个问题：</p>
+        <ul>
+          <li><strong>用量：</strong>每个月大约用多少流量，是否经常看高清视频或下载大文件。</li>
+          <li><strong>设备：</strong>用电脑、手机还是路由器，现有客户端能不能读取对方的订阅。</li>
+          <li><strong>地区：</strong>主要访问哪些国家和地区的网站，对应节点有没有写明线路。</li>
+          <li><strong>风险：</strong>不能退款时，愿意先付一个月，还是接受一次付一年。</li>
+        </ul>
+        <p>节点数量多，不等于你常用的地区就好用；延迟数字低，也不等于看视频一定流畅。把自己的需求写下来，再去对照品牌资料，很多选项会自然排除，剩下的几家才值得花时间细看。</p>
+
+        <h2 id="duty">我负责哪些内容</h2>
+        <ul>
+          <li><a href="/airports/">机场品牌资料</a>：目前收录 {brands.length} 家，整理套餐、线路、客户端、退款规则和优惠码。</li>
+          <li><a href="/chronicle/">年度观察</a>与<a href="/news/">网络代理资讯</a>：已记录 {sortedEvents.length} 条能找到一手来源的事件，并说明它对普通用户有什么影响。</li>
+          <li><a href="/guides/">知识百科</a>与<a href="/proxy-tools/">客户端指南</a>：解释请求怎样转发、延迟怎样理解、各系统可以用哪些工具。</li>
+          <li>优惠活动：写清优惠码适用于哪些套餐、是否只限新用户。资料没有注明有效期的，会提醒读者以结算页显示为准。</li>
+          <li><a href="/changelog/">资料更新记录</a>：价格、规则或说法有改动时，写明日期和内容。</li>
+        </ul>
+
+        <h2 id="rules">我的编辑原则</h2>
+        <h3>资料从哪里来，就写到哪里</h3>
+        <p>节点数量、线路类型和流媒体支持，多数来自品牌自己的说明。没有逐项验证的内容，我会标成品牌资料，不写成测试结论。资料里找不到的字段写「待核实」，不拿相近品牌的数字代替。</p>
+        <h3>优点和限制一起写</h3>
+        <p>不支持退款、优惠码只限新用户、流量用完就停，这些条件对付款决定的影响，常常比一句宣传语更大。因此每家品牌的档案里，都留有购买前需要核对的事项。</p>
+        <h3>商业关系放在明处</h3>
+        <p>本站收录的品牌均为推广合作关系，读者通过推广链接购买，本站可能获得佣金。我不把代理专区称为独立评测机构，编辑精选的名单与顺序由人工指定，不代表测试名次。详细说明见<a href="/disclosure/">推广关系声明</a>和<a href="/methodology/">资料与评估方法</a>。</p>
+        <h3>说明文章怎样完成</h3>
+        <p>文章使用 AI 工具辅助起草，事实依据列在文末的参考来源中，读者可以自己打开核对。</p>
+        <h3>发现错误就改，并留下记录</h3>
+        <p>套餐和规则随时可能调整，本站的资料也会有落后的时候。确认有误后，我会修改对应页面，并写进更新记录，不会只改日期来显得内容很新。</p>
+
+        <h2 id="start">给第一次选购的读者</h2>
+        <p>如果还不熟悉基本概念，可以先读<a href="/proxy/">网络代理是什么</a>，再看<a href="/guides/choose-proxy-service/">机场套餐怎么选</a>。有了预算和用量的范围，再到品牌资料库筛选，把两到四家放进<a href="/compare/">对比页</a>逐项比较。</p>
+        <p>第一次购买某个品牌，我更建议从月付开始，确认常用网站、设备和晚间使用都没有问题，再考虑更长的周期。付款前，请回到品牌的结算页再看一遍价格与退款规则，那里的信息才是最终依据。使用任何网络工具，也请遵守所在地的法律法规。</p>
+
+        <h2 id="plan">2027 年的更新计划</h2>
+        <p>本站将持续整理 2027 年度机场品牌资料、网络代理资讯、优惠活动、客户端使用指南及行业动态，尽可能为读者提供清晰、具有参考价值的选购依据。</p>
+        <p>分享经验，解读品牌，传递有价值的网络代理资讯。</p>
+        <p class="sign">啊旺 · ProxyZone 内容编辑</p>
+      </article>
+      <nav class="toc" data-spy aria-label="本页目录"><h2>本页目录</h2>{toc.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
+    </div>
+  </div>
+
+  <section class="band tint" id="works" style="margin-top:var(--band)">
+    <div class="wrap">
+      <div class="band-head"><div><h2>{author.name}的署名内容</h2><p>共 {works.reduce((s, w) => s + w.items.length, 0)} 篇，资讯按事件日期由近到远排列。</p></div></div>
+      <div class="works">
+        {works.map((w) => (
+          <section aria-labelledby={w.id}>
+            <h3 id={w.id}>{w.title}</h3>
+            <ul class="feed">{w.items.map((i) => <li><a href={i.href}>{i.t}</a><span>{i.m}</span></li>)}</ul>
+            <a class="small" href={w.all}>{w.label}</a>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head"><div><h2>最近的资料更新</h2></div><a href="/changelog/">完整更新记录</a></div>
+      <div class="stories">{changes.slice(0, 2).map((c) => <article class="story"><h3>{c.title}</h3><p class="small">{zhDate(c.date)}</p><ul class="ticks">{c.items.slice(0, 3).map((i) => <li>{i.text}</li>)}</ul></article>)}</div>
+    </div>
+  </section>
+</Base>

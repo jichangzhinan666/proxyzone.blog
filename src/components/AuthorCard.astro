@@ -1,0 +1,11 @@
+---
+import { author } from '../data/author';
+---
+<aside class="author-card" aria-label="作者信息">
+  <span class="avatar" aria-hidden="true"><b>旺</b></span>
+  <div>
+    <p class="who"><a href={author.href}>{author.name}</a><span>{author.role}</span></p>
+    <p>{author.short}</p>
+    <p class="links"><a href={author.href}>作者介绍</a><a href={`${author.href}#works`}>{author.name}的全部内容</a><a href="/disclosure/">推广关系声明</a></p>
+  </div>
+</aside>

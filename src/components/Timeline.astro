@@ -1,0 +1,73 @@
+---
+import { categories, eventYear, YEAR_PAGES, type ChronicleEvent } from '../data/events';
+import { zhDate } from '../lib/site';
+interface Props { events: ChronicleEvent[]; heading?: 'h2' | 'h3'; id?: string; dark?: boolean; filter?: boolean }
+const { events, heading = 'h2', id = 'tl', filter = true } = Astro.props;
+const Year = heading;
+const Item = heading === 'h2' ? 'h3' : 'h4';
+const years = [...new Set(events.map(eventYear))];
+const used = Object.entries(categories).filter(([k]) => events.some((e) => e.category === k));
+---
+<div class="chron-root" data-chron>
+  {filter && (
+    <fieldset class="chips js-only" style="margin-bottom:26px">
+      <legend>类别</legend>
+      <label class="chip"><input type="radio" name={`${id}-cat`} value="" checked /><span>全部</span></label>
+      {used.map(([k, v]) => <label class="chip"><input type="radio" name={`${id}-cat`} value={k} /><span>{v}</span></label>)}
+      <p class="vh" aria-live="polite" data-count></p>
+    </fieldset>
+  )}
+  <div class="chron">
+    <nav class="years" data-spy aria-label="按年份定位">
+      {years.map((y) => <a href={`#${id}-${y}`} data-year={y}><b>{y}</b><span data-n>{events.filter((e) => eventYear(e) === y).length} 条</span></a>)}
+    </nav>
+    <div>
+      {years.map((y) => (
+        <section class="year" data-year={y}>
+          <Year id={`${id}-${y}`}>{y}</Year>
+          <ol class="axis">
+            {events.filter((e) => eventYear(e) === y).map((e) => (
+              <li class="ev reveal" data-cat={e.category} id={`${id}-${e.id}`}>
+                <time datetime={e.eventDate}>{zhDate(e.eventDate).replace(/^\d+ 年 /, '')}</time>
+                <div>
+                  <Item>{e.newsSlug ? <a href={`/news/${e.newsSlug}/`}>{e.title}</a> : e.title}</Item>
+                  <p>{e.factSummary}</p>
+                  {e.impact && <p class="impact"><b>编辑判断：</b>{e.impact}</p>}
+                  <div class="ref">
+                    <span class="tag">{categories[e.category]}</span>
+                    <span>来源：<a href={e.sourceUrl}>{e.sourceName}</a>（{e.sourceType}）</span>
+                    <span>复核于 <span class="num">{e.reviewedAt}</span></span>
+                    {e.newsSlug && <a href={`/news/${e.newsSlug}/`}>阅读解读</a>}
+                  </div>
+                  {e.correctionNote && <p class="small">更正：{e.correctionNote}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+          {heading === 'h2' && YEAR_PAGES.includes(y) && <p style="padding-left:30px"><a href={`/chronicle/${y}/`}>阅读 {y} 年度综述</a></p>}
+        </section>
+      ))}
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-chron]').forEach((root) => {
+    const count = root.querySelector('[data-count]');
+    root.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((r) => r.addEventListener('change', () => {
+      let total = 0;
+      root.querySelectorAll<HTMLElement>('section.year').forEach((sec) => {
+        let n = 0;
+        sec.querySelectorAll<HTMLElement>('.ev').forEach((ev) => { const show = !r.value || ev.dataset.cat === r.value; ev.hidden = !show; if (show) { n++; ev.classList.add('in'); } });
+        sec.hidden = n === 0; total += n;
+        const link = root.querySelector<HTMLElement>(`.years a[data-year="${sec.dataset.year}"]`)!;
+        link.hidden = n === 0;
+        link.querySelector('[data-n]')!.textContent = `${n} 条`;
+      });
+      if (count) count.textContent = `共 ${total} 条记录`;
+      dispatchEvent(new Event('scroll'));
+    }));
+  });
+</script>
+<style is:global>
+  html:not(.js) .js-only { display: none; }
+</style>

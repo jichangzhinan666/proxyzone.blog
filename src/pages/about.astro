@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { brands } from '../lib/brands';
+import { sortedEvents } from '../data/events';
+import { SITE } from '../lib/site';
+---
+<Base title="关于代理专区 ProxyZone" crumbs={[{ label: '关于代理专区' }]}
+  description="代理专区 ProxyZone 是整理网络代理知识、机场品牌资料与年度事件的中文站点。本页说明站点做什么、不做什么，内容如何制作，以及如何更正。">
+  <div class="wrap">
+    <header class="page-head"><h1>关于代理专区</h1><p>代理专区 ProxyZone 整理网络代理的知识、品牌资料和行业事件。目标是让读者在付款或安装软件之前，能先看懂概念、价格和来源。</p></header>
+    <article class="prose" style="max-width:760px">
+      <h2>站点内容</h2>
+      <ul>
+        <li><a href="/airports/">品牌资料库</a>：{brands.length} 家代理订阅服务的套餐、退款、客户端与核实日期。</li>
+        <li><a href="/chronicle/">年度观察</a>：{sortedEvents.length} 条带一手来源的行业事件。</li>
+        <li><a href="/guides/">知识百科</a>与专题：解释代理、VPN、机场、Clash 和节点的关系。</li>
+        <li><a href="/proxy-tools/">工具目录</a>：只链接官方项目页或应用商店。</li>
+      </ul>
+      <h2>本站不做的事</h2>
+      <ul>
+        <li>不提供代理、VPN 或节点服务，也不发布免费节点和订阅链接。</li>
+        <li>不是 Clash、任何客户端或所列品牌的官方网站。</li>
+        <li>不提供绕过单位管理、平台规则或法律限制的教程。</li>
+        <li>不用编造的评分、用户评价和测速结果。</li>
+      </ul>
+      <h2>谁在维护</h2>
+      <p>代理专区由{SITE.byline}创立并担任内容编辑，负责整理资料和决定发布，经历与编辑原则见<a href="/author/">作者编辑</a>。文章使用 AI 工具辅助起草，来源列在文末。收录的品牌与本站均为推广合作关系，因此本站不自称独立评测机构。详情见<a href="/disclosure/">推广关系声明</a>。</p>
+      <h2>更正与联系</h2>
+      {SITE.contactEmail
+        ? <p>发现错误，请写信到 <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>，附上页面网址和可核对的来源。确认后会修改页面，并写入<a href="/changelog/">资料更新记录</a>。</p>
+        : <p>所有修改都会写入<a href="/changelog/">资料更新记录</a>。站点邮箱启用后，会在本页公布联系方式。</p>}
+      <h2>隐私</h2>
+      <p>本站没有注册功能，没有嵌入广告或第三方统计代码。搜索和筛选在你的浏览器中完成，搜索词不会发送给搜索服务。托管服务商可能保留常规访问日志。点击品牌推广链接后，适用对方网站的隐私政策。</p>
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { iso, topicLinks } from '../../lib/site';
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const groups = [...new Set(guides.map((g) => g.data.category))];
+---
+<Base title="网络代理知识百科与使用指南" og="guides" crumbs={[{ label: '知识百科' }]}
+  description={`网络代理知识百科：${guides.length} 篇文章分别回答请求如何转发、代理与 VPN 的区别、机场套餐怎么选、节点延迟怎么看等具体问题，每篇列出参考来源与发布日期。`}>
+  <div class="wrap">
+    <header class="page-head"><h1>网络代理知识百科</h1><p>每篇文章只回答一个问题。第一次接触代理，建议从「一条网络请求如何经过代理服务器」读起；准备付款，直接看选购一篇。</p></header>
+    {groups.map((c) => (
+      <section style="margin-bottom:44px">
+        <h2 style="margin-bottom:16px">{c}</h2>
+        <div class="stories">{guides.filter((g) => g.data.category === c).map((g) => (
+          <article class="story"><h3><a href={`/guides/${g.id}/`}>{g.data.title}</a></h3><p>{g.data.description}</p><p class="small">发布于 {iso(g.data.published)}，来源 {g.data.sources.length} 处</p></article>
+        ))}</div>
+      </section>
+    ))}
+    <section>
+      <h2 style="margin-bottom:16px">按专题查阅</h2>
+      <p>专题页适合系统了解一个概念，文章适合解决一个具体问题。</p>
+      <ul class="scenes" style="margin-top:14px">{topicLinks.map((t) => <li><a href={t.href}>{t.label}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

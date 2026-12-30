@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { topicLinks } from '../lib/site';
+---
+<Base title="站内搜索" noindex crumbs={[{ label: '站内搜索' }]} description="在代理专区搜索品牌档案、专题、指南、资讯与年度事件。搜索在浏览器中完成，搜索词不会发送给搜索服务。">
+  <div class="wrap">
+    <header class="page-head"><h1>站内搜索</h1><p>可以搜索品牌名、协议、客户端或概念，多个词用空格分开。</p></header>
+    <form class="filters" role="search" action="/search/" method="get" style="max-width:760px">
+      <div class="row"><label class="field grow">关键词<input type="search" name="q" id="q" autocomplete="off" placeholder="例如 Trojan、退款、延迟" /></label><button class="btn solid" type="submit">搜索</button></div>
+    </form>
+    <p id="status" class="result-line" aria-live="polite"></p>
+    <h2 class="vh">搜索结果</h2>
+    <div id="results" style="max-width:760px"></div>
+    <section id="suggest" style="max-width:760px;margin-top:20px"><h2 style="font-size:1.3rem">常用入口</h2><ul class="scenes" style="margin-top:12px">{topicLinks.map((t) => <li><a href={t.href}>{t.label}</a></li>)}<li><a href="/airports/">机场品牌资料库</a></li></ul></section>
+  </div>
+</Base>
+<script>
+  type Doc = { t: string; u: string; k: string; d: string; x: string };
+  const input = document.getElementById('q') as HTMLInputElement;
+  const status = document.getElementById('status')!;
+  const out = document.getElementById('results')!;
+  let docs: Promise<Doc[]> | undefined;
+  const load = () => (docs ??= fetch('/search-index.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }));
+  const run = async (push = true) => {
+    const q = input.value.trim().toLowerCase();
+    if (push) history.replaceState(null, '', q ? `/search/?q=${encodeURIComponent(input.value.trim())}` : '/search/');
+    if (!q) { out.replaceChildren(); status.textContent = ''; return; }
+    try {
+      const words = q.split(/\s+/);
+      const hits = (await load()).map((d) => {
+        const t = d.t.toLowerCase(), s = d.d.toLowerCase(), x = d.x.toLowerCase();
+        let score = 0;
+        for (const w of words) { const n = (t.includes(w) ? 10 : 0) + (s.includes(w) ? 4 : 0) + (x.includes(w) ? 2 : 0); if (!n) return { d, score: 0 }; score += n; }
+        return { d, score };
+      }).filter((h) => h.score).sort((a, b) => b.score - a.score).slice(0, 40);
+      if (input.value.trim().toLowerCase() !== q) return;
+      status.textContent = hits.length ? `找到 ${hits.length} 条结果` : `没有找到「${input.value.trim()}」。可以换一个更短的词，或从下面的入口浏览。`;
+      out.replaceChildren(...hits.map(({ d }) => {
+        const el = document.createElement('article'); el.className = 'story';
+        const h = document.createElement('h3'), a = document.createElement('a'), p = document.createElement('p'), k = document.createElement('p');
+        a.href = d.u; a.textContent = d.t; h.append(a); p.textContent = d.d; k.className = 'small'; k.textContent = d.k;
+        el.append(h, p, k); return el;
+      }));
+    } catch { status.textContent = '搜索索引没有加载成功，请刷新页面重试，或从下面的入口浏览。'; }
+  };
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  input.form!.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  let timer = 0;
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 160); });
+  run(false);
+</script>

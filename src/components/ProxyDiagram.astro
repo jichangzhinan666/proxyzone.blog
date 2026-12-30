@@ -1,0 +1,32 @@
+---
+interface Props { caption?: boolean }
+const { caption = true } = Astro.props;
+---
+<figure class="diagram">
+  <svg viewBox="0 0 640 330" role="img" aria-labelledby="pd-t pd-d">
+    <title id="pd-t">代理的中介关系</title>
+    <desc id="pd-d">上半部分是正向代理：你的设备经由代理服务器访问目标服务，目标服务看到的是代理的地址。下半部分是反向代理：访问者连接到反向代理，再由它转给网站后方的服务器。</desc>
+    <g font-family="var(--sans)" font-size="15" fill="#202B25" text-anchor="middle">
+      <text x="0" y="22" text-anchor="start" font-weight="600" fill="#153E32">正向代理：替访问者转发</text>
+      <g fill="none" stroke="#153E32" stroke-width="1.6">
+        <rect x="1" y="44" width="150" height="70" rx="8" fill="#F4EEDF" /><rect x="489" y="44" width="150" height="70" rx="8" fill="#F4EEDF" />
+        <path d="M151 79H238M402 79H480" /><path d="m472 73 9 6-9 6M230 73l9 6-9 6" />
+      </g>
+      <rect x="240" y="38" width="162" height="82" rx="8" fill="#153E32" />
+      <text x="76" y="76">你的设备</text><text x="76" y="98" font-size="13" fill="#506258">浏览器 / 客户端</text>
+      <text x="321" y="76" fill="#FFFCF5" font-weight="600">代理服务器</text><text x="321" y="98" font-size="13" fill="#DCE9DF">机场节点属于这一类</text>
+      <text x="564" y="76">目标服务</text><text x="564" y="98" font-size="13" fill="#506258">看到代理的地址</text>
+      <path d="M0 158H640" stroke="#CFC9B8" />
+      <text x="0" y="196" text-anchor="start" font-weight="600" fill="#153E32">反向代理：替网站接待</text>
+      <g fill="none" stroke="#153E32" stroke-width="1.6">
+        <rect x="1" y="218" width="150" height="70" rx="8" fill="#F4EEDF" /><rect x="489" y="206" width="150" height="42" rx="8" fill="#F4EEDF" /><rect x="489" y="258" width="150" height="42" rx="8" fill="#F4EEDF" />
+        <path d="M151 253H238M402 246 480 229M402 260l78 17" /><path d="m471 225 10 4-7 8M474 269l7 8-10 4M230 247l9 6-9 6" />
+      </g>
+      <rect x="240" y="212" width="162" height="82" rx="8" fill="none" stroke="#A27C42" stroke-width="2" />
+      <text x="76" y="250">任意访问者</text><text x="76" y="272" font-size="13" fill="#506258">不需要做设置</text>
+      <text x="321" y="250" font-weight="600">反向代理</text><text x="321" y="272" font-size="13" fill="#506258">CDN、负载均衡</text>
+      <text x="564" y="232">源服务器 A</text><text x="564" y="284">源服务器 B</text>
+    </g>
+  </svg>
+  {caption && <figcaption>示意图。是否加密、代理能看到多少内容，取决于协议和配置，不能从「用了代理」直接推出「匿名」或「更快」。</figcaption>}
+</figure>

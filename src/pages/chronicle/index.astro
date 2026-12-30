@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Timeline from '../../components/Timeline.astro';
+import { sortedEvents, eventYear } from '../../data/events';
+const years = [...new Set(sortedEvents.map(eventYear))];
+---
+<Base title="网络代理年度观察与事件档案" og="chronicle" crumbs={[{ label: '年度档案' }]}
+  description={`网络代理年度观察：按时间整理 ${years.at(-1)} 至 ${years[0]} 年 ${sortedEvents.length} 条协议标准、客户端发布与资料更新，每条附一手来源、事实摘要与复核日期，可按类别筛选。`}>
+  <div class="wrap">
+    <header class="page-head"><h1>网络代理年度观察</h1><p>从 1996 年 SOCKS5 成为标准，到 2026 年代理客户端接入传统 VPN 协议。这里只收录能打开一手来源的事件，事实摘要与编辑判断分开写。</p></header>
+    <h2 class="vh">事件时间轴</h2>
+    <Timeline events={sortedEvents} id="y" />
+    <section class="prose" style="max-width:820px;padding-top:64px">
+      <h2>收录与更正规则</h2>
+      <p>日期以来源页面为准，GitHub 发布时间按 UTC 记录；来源只写到月份的，本站也只写月份。没有一手来源的传闻不收录，某一年缺少记录表示尚未整理，不代表当年没有发生重要事情。</p>
+      <p>条目有误时会保留原条目并附更正说明，同时写入<a href="/changelog/">资料更新记录</a>。想了解如何判断一条消息的可信度，请看<a href="/guides/reading-proxy-industry-archives/">如何阅读网络代理行业动态</a>。</p>
+    </section>
+  </div>
+</Base>

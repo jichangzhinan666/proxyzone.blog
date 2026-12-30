@@ -1,0 +1,31 @@
+---
+import type { Measurement } from '../data/measurements';
+interface Props { m: Measurement; name: string }
+const { m, name } = Astro.props;
+const top = m.kind === 'latency' ? Math.max(...m.rows.map((r) => r.avg ?? 0)) : m.kind === 'bandwidth' ? 100 : 0;
+// 机房测速是工具生成的原图；其余为站长把客户端截图整理后的汇总图
+const raw = m.kind === 'speed';
+const label = m.kind === 'latency' ? '节点延迟快照' : m.kind === 'bandwidth' ? '五地区带宽记录' : '节点测速记录';
+---
+<p>{name}的{label}{raw ? '转录自站长提供的测速工具截图' : '转录自站长提供的汇总图，图中注明数据取自截图，但没有附上原始截图'}，本站没有复测。{m.method}</p>
+<ul>
+  <li>测试时间：{m.testedAt ? `${m.testedAt}（图中标注，CST）` : `图中没有标注；仅有资料整理日期 ${m.compiledAt}`}</li>
+  <li>样本：{m.kind === 'bandwidth' ? `${m.rows.length} 个地区，每地区 1 次` : `${m.rows.reduce((s, r) => s + r.total, 0)} 个节点，${m.rows.reduce((s, r) => s + r.ok, 0)} 个有有效结果，单次`}</li>
+</ul>
+<div class="scroll" tabindex="0" role="region" aria-label={`${name}${label}，可横向滚动`}>
+  {m.kind === 'latency' && (
+    <table class="grid-table"><thead><tr><th scope="col">地区</th><th scope="col">平均延迟</th><th scope="col" style="width:32%">相对长度</th><th scope="col">最低到最高</th><th scope="col">有响应 / 总数</th></tr></thead>
+      <tbody>{m.rows.map((r) => <tr><th scope="row">{r.region}</th>{r.avg === null ? <td class="fail" colspan="3">全部超时</td> : <><td>{r.avg.toFixed(2)} ms</td><td><span class="bar" style={`width:${(r.avg / top) * 100}%`} aria-hidden="true"></span></td><td>{r.min} 到 {r.max} ms</td></>}<td class:list={[r.ok < r.total && 'fail']}>{r.ok} / {r.total}</td></tr>)}</tbody></table>
+  )}
+  {m.kind === 'bandwidth' && (
+    <table class="grid-table"><thead><tr><th scope="col">地区</th><th scope="col">下载</th><th scope="col">上传</th><th scope="col" style="width:32%">下载（上）与上传（下），满格 100 Mbps</th><th scope="col">测速延迟</th></tr></thead>
+      <tbody>{m.rows.map((r) => <tr><th scope="row">{r.region}</th><td>{r.down.toFixed(2)} Mbps</td><td>{r.up.toFixed(2)} Mbps</td><td><span class="bar" style={`width:${r.down}%`} aria-hidden="true"></span><span class="bar up" style={`width:${r.up}%;margin-top:3px`} aria-hidden="true"></span></td><td>{r.latency.toFixed(2)} ms</td></tr>)}</tbody></table>
+  )}
+  {m.kind === 'speed' && (
+    <table class="grid-table"><thead><tr><th scope="col">地区</th><th scope="col">各节点平均速度的范围</th><th scope="col">TLS RTT 范围</th><th scope="col">有效 / 总数</th></tr></thead>
+      <tbody>{m.rows.map((r) => <tr><th scope="row">{r.region}</th><td>{r.avgMin.toFixed(2)} 到 {r.avgMax.toFixed(2)} MB</td><td>{r.rttMin} 到 {r.rttMax} ms</td><td class:list={[r.ok < r.total && 'fail']}>{r.ok} / {r.total}</td></tr>)}</tbody></table>
+  )}
+</div>
+<p>阅读这份记录时请注意：</p>
+<ul>{m.caveats.map((c) => <li>{c}</li>)}</ul>
+<details class="shot"><summary>{raw ? '查看测速截图' : '查看汇总图'}</summary><img src={m.image} width={m.width} height={m.height} loading="lazy" decoding="async" alt={`${name}${label}${raw ? '截图' : '汇总图'}，数据见上表`} /></details>

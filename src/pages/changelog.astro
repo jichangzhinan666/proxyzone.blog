@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { changes } from '../data/changelog';
+import { zhDate } from '../lib/site';
+---
+<Base title="资料更新记录" crumbs={[{ label: '资料更新记录' }]}
+  description="代理专区的资料更新记录：列出品牌价格、测速图、事件和文章的新增与更正，包括修改日期、内容和对应页面，方便读者判断信息是否过期。">
+  <div class="wrap">
+    <header class="page-head"><h1>资料更新记录</h1><p>这里记录影响读者判断的修改，例如价格调整、来源更正和商业关系变化。错别字与样式调整不单独列出。</p></header>
+    <article class="prose" style="max-width:760px">
+      {changes.map((c) => (
+        <section>
+          <h2 id={`d-${c.date}`}>{zhDate(c.date)}：{c.title}</h2>
+          <ul>{c.items.map((i) => <li>{i.text}{i.href && <>{' '}<a href={i.href}>查看页面</a></>}</li>)}</ul>
+        </section>
+      ))}
+      <h2>怎样判断资料是否过期</h2>
+      <p>看品牌档案页的「品牌资料核实」日期，而不是文章发布日期。距离核实日期越久，越应当以品牌结算页为准。核实方式见<a href="/methodology/">资料与评估方法</a>。</p>
+    </article>
+  </div>
+</Base>

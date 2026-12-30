@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="页面不存在（404）" noindex description="没有找到这个地址对应的页面，可以搜索站内内容，或从品牌资料库、知识百科与年度观察继续浏览。">
+  <div class="wrap">
+    <header class="page-head" style="padding-top:72px"><h1>没有找到这个页面</h1><p>地址可能输入有误，或内容已经移动。可以搜索，或从下面的栏目继续。</p></header>
+    <form class="filters" role="search" action="/search/" method="get" style="max-width:680px"><div class="row"><label class="field grow">搜索全站<input type="search" name="q" /></label><button class="btn solid" type="submit">搜索</button></div></form>
+    <ul class="scenes" style="margin-top:32px">
+      <li><h2 style="font-size:1.12rem"><a href="/airports/">机场品牌资料库</a></h2><p>套餐、退款与核实日期</p></li>
+      <li><h2 style="font-size:1.12rem"><a href="/guides/">知识百科</a></h2><p>代理、VPN、机场与节点</p></li>
+      <li><h2 style="font-size:1.12rem"><a href="/chronicle/">年度观察</a></h2><p>带来源的行业事件</p></li>
+    </ul>
+  </div>
+</Base>

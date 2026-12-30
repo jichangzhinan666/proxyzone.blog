@@ -1,0 +1,97 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProxyDiagram from '../components/ProxyDiagram.astro';
+import Sources from '../components/Sources.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import { brands, picks, lowestMonthly, refundLabel, relationLabel, yuan } from '../lib/brands';
+import { tools, vpns, TOOLS_CHECKED } from '../data/tools';
+import { SITE, iso, zhDate } from '../lib/site';
+import { article } from '../lib/schema';
+
+export async function getStaticPaths() {
+  return (await getCollection('topics')).map((t) => ({ params: { topic: t.id }, props: { t } }));
+}
+const { t } = Astro.props as { t: CollectionEntry<'topics'> };
+const { Content, headings } = await render(t);
+const guides = await getCollection('guides');
+const related = t.data.related.map((id) => guides.find((g) => g.id === id)!);
+const slug = t.id;
+const before: Record<string, string> = { 'proxy-tools': '工具目录', vpn: '两款可核实的传统 VPN', 'clash-airports': '已收录品牌的协议与订阅' };
+const after: Record<string, string> = { nodes: '已收录品牌的线路标注', ladder: '编辑精选三家的入门档' };
+const toc = [
+  ...(before[slug] ? [['data', before[slug]]] : []),
+  ...headings.filter((h) => h.depth === 2).map((h) => [h.slug, h.text]),
+  ...(after[slug] ? [['data', after[slug]]] : []),
+];
+const pub = iso(t.data.published), mod = iso(t.data.updated ?? t.data.published);
+---
+<Base title={t.data.title} description={t.data.description} og="guides" type="article" published={pub} modified={mod} crumbs={[{ label: t.data.h1.replace(/？$/, '') }]}
+  schema={[article({ path: `/${slug}/`, headline: t.data.h1, description: t.data.description, published: pub, modified: mod, og: 'guides' })]}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t.data.h1}</h1>
+      <p>{t.data.lead}</p>
+      <p class="byline"><span>作者：<a href="/author/">{SITE.byline}</a></span><span>发布：{pub}</span>{mod !== pub && <span>更新：{mod}</span>}<span><a href="#sources">参考来源 {t.data.sources.length} 处</a></span></p>
+    </header>
+    <div class="reading">
+      <article class="prose">
+        {slug === 'proxy' && <ProxyDiagram />}
+        {before[slug] && <h2 id="data">{before[slug]}</h2>}
+        {slug === 'proxy-tools' && (
+          <>
+            <div class="scroll" tabindex="0" role="region" aria-label="代理工具目录，可横向滚动"><table class="grid-table">
+              <thead><tr><th scope="col">工具</th><th scope="col">平台</th><th scope="col">内核</th><th scope="col">读取 Clash 配置</th><th scope="col">版本状态</th><th scope="col">价格</th></tr></thead>
+              <tbody>{tools.map((x) => <tr><th scope="row"><a href={x.url}>{x.name}</a><br /><span class="small muted" style="font-weight:400">{x.linkLabel}</span></th><td>{x.platforms.join('、')}</td><td>{x.core}</td><td>{x.clashConfig ? '是' : '否'}</td><td>{x.status}</td><td>{x.price}</td></tr>)}</tbody>
+            </table></div>
+            <ul>{tools.map((x) => <li><strong>{x.name}：</strong>{x.note}</li>)}</ul>
+            <p class="small muted">核对日期 {zhDate(TOOLS_CHECKED)}。顺序不代表推荐名次，本站与以上工具没有推广关系。</p>
+          </>
+        )}
+        {slug === 'vpn' && (
+          <>
+            <div class="scroll" tabindex="0" role="region" aria-label="VPN 价格与限制，可横向滚动"><table class="grid-table">
+              <thead><tr><th scope="col">服务</th><th scope="col">价格</th><th scope="col">退款</th><th scope="col">官方说明</th><th scope="col">留意</th></tr></thead>
+              <tbody>{vpns.map((v) => <tr><th scope="row"><a href={v.url}>{v.name}</a></th><td>{v.price}</td><td>{v.refund}</td><td>{v.facts}</td><td>{v.limits}</td></tr>)}</tbody>
+            </table></div>
+            <p class="small muted">信息取自官网，核对于 {zhDate(TOOLS_CHECKED)}。列出它们是因为价格、退款和日志政策都有公开页面可查，不是连接测试的结果。本站没有验证它们在你所在网络中能否连接，也没有推广关系。</p>
+          </>
+        )}
+        {slug === 'clash-airports' && (
+          <>
+            <div class="scroll" tabindex="0" role="region" aria-label="品牌协议与订阅兼容表，可横向滚动"><table class="grid-table">
+              <thead><tr><th scope="col">品牌</th><th scope="col">协议</th><th scope="col">最低月付</th><th scope="col">订阅说明</th></tr></thead>
+              <tbody>{brands.map((b) => { const l = lowestMonthly(b); return <tr><th scope="row"><a href={`/airports/${b.slug}/`}>{b.displayName}</a></th><td>{b.protocols.join('、')}</td><td>{yuan(l.amount)}，{l.plan.trafficGB} GB</td><td>{b.subscription}</td></tr>; })}</tbody>
+            </table></div>
+            <p class="small muted">前三家为编辑精选，其余按资料导入顺序排列。协议与订阅说明来自品牌资料，本站没有逐家导入测试。品牌与本站均为推广合作关系，见<a href="/disclosure/">声明</a>。</p>
+          </>
+        )}
+        <Content />
+        {after[slug] && <h2 id="data">{after[slug]}</h2>}
+        {slug === 'nodes' && (
+          <>
+            <div class="scroll" tabindex="0" role="region" aria-label="品牌线路标注表，可横向滚动"><table class="grid-table">
+              <thead><tr><th scope="col">品牌</th><th scope="col">线路标注</th><th scope="col">节点总数</th><th scope="col">流量倍率</th></tr></thead>
+              <tbody>{brands.map((b) => <tr><th scope="row"><a href={`/airports/${b.slug}/`}>{b.displayName}</a></th><td>{b.lineType}</td><td>{b.nodeTotal}</td><td>{b.ratio}</td></tr>)}</tbody>
+            </table></div>
+            <p class="small muted">以上为品牌标注，本站没有检测线路类型。前三家为编辑精选，其余按资料导入顺序排列。所有品牌与本站均为推广合作关系，见<a href="/disclosure/">声明</a>。</p>
+          </>
+        )}
+        {slug === 'ladder' && (
+          <>
+            <div class="scroll" tabindex="0" role="region" aria-label="编辑精选入门档，可横向滚动"><table class="grid-table">
+              <thead><tr><th scope="col">品牌</th><th scope="col">关系</th><th scope="col">最低月付</th><th scope="col">平台</th><th scope="col">退款</th></tr></thead>
+              <tbody>{picks.map((b) => { const l = lowestMonthly(b); return <tr><th scope="row"><a href={`/airports/${b.slug}/`}>{b.displayName}</a></th><td>{relationLabel(b)}</td><td>{yuan(l.amount)}，{l.plan.trafficGB} GB</td><td>{b.platforms.join('、')}</td><td>{refundLabel[b.ed.refund]}</td></tr>; })}</tbody>
+            </table></div>
+            <p class="small muted">价格核实于 {zhDate(picks[0]!.evidence.checkedAt)}，以结算页为准。想自己筛选，可以打开<a href="/airports/">全部 {brands.length} 家品牌</a>。</p>
+          </>
+        )}
+        <h2 id="related">延伸阅读</h2>
+        <ul>{related.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}</ul>
+        <Sources items={t.data.sources} />
+        <AuthorCard />
+      </article>
+      <nav class="toc" data-spy aria-label="本页目录"><h2>本页目录</h2>{toc.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
+    </div>
+  </div>
+</Base>

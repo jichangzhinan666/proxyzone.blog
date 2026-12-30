@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { person } from '../../lib/schema';
+import { events, sortedEvents, eventYear, categories } from '../../data/events';
+import { SITE, abs } from '../../lib/site';
+const list = sortedEvents.filter((e) => eventYear(e) === '2026');
+const link = (id: string) => events.find((e) => e.id === id)!.sourceUrl;
+const desc = `2026 年网络代理年度综述：从 ${list.length} 条可核实记录看代理与 VPN 的融合、客户端更新、ECH 标准定稿与配置迁移，并附全年事件表与来源链接。`;
+---
+<Base title="2026 年网络代理年度观察：融合、迁移与 ECH 标准" description={desc} og="chronicle" type="article" published={SITE.published} modified={SITE.published}
+  crumbs={[{ href: '/chronicle/', label: '年度档案' }, { label: '2026 年' }]}
+  schema={[{ '@type': 'Article', headline: '2026 年网络代理年度观察', description: desc, datePublished: SITE.published, dateModified: SITE.published, inLanguage: 'zh-CN', mainEntityOfPage: abs('/chronicle/2026/'), author: person, publisher: { '@type': 'Organization', name: '代理专区 ProxyZone', logo: { '@type': 'ImageObject', url: abs('/icon-512.png') } }, image: abs('/og/chronicle.png') }]}>
+  <div class="wrap">
+    <header class="page-head"><h1>2026 年网络代理年度观察</h1><p>这一年最清楚的变化，是代理工具与传统 VPN 的界线继续变淡。对普通用户来说，更实际的影响来自配置格式的更替和客户端修复。</p><p class="byline"><span>作者：<a href="/author/">{SITE.byline}</a></span><span>发布：{SITE.published}</span><span>依据：{list.length} 条已复核记录</span></p></header>
+    <div class="reading">
+      <article class="prose">
+        <h2 id="merge">代理平台开始容纳 VPN</h2>
+        <p>8 月 31 日发布的 <a href={link('sing-box-1-14-0')}>sing-box 1.14.0</a> 加入 OpenVPN 与 OpenConnect 支持。此前在同一台设备上连接公司网络和日常代理，常要面对两个软件争用虚拟网卡的问题，现在有机会用一套规则分配流量。详细变化见<a href="/news/sing-box-1-14-0/">本站解读</a>。</p>
+        <p>传统 VPN 也没有停下。2 月的 <a href={link('openvpn-2-7-0')}>OpenVPN 2.7.0</a> 更换了 Windows 默认驱动，并让单个服务端能够监听多个端口与协议。两条路线正在互相靠近，按产品名称区分「代理」和「VPN」会越来越不准确。</p>
+        <h2 id="migrate">旧配置的到期日</h2>
+        <p>sing-box 在 2025 年预告移除旧 DNS 格式，2026 年随 1.14.0 执行。Hysteria 在 11 月把 <a href={link('hysteria-2-14-0')}>ACL 换成表达式引擎</a>，旧语法暂时保留，同时修复了一个会让端口范围匹配过宽的错误。</p>
+        <p>两件事指向同一个习惯：升级前备份配置，并在发布说明里搜索「移除」和「弃用」。依赖服务商订阅的用户，应先更新订阅，再升级客户端。</p>
+        <h2 id="client">客户端修的是日常小毛病</h2>
+        <p>12 月的 <a href="/news/clash-verge-rev-2-6-0/">Clash Verge Rev 2.6.0</a> 修复全局模式停在直连的问题，<a href={link('flclash-0-9-7')}>FlClash 0.9.7</a> 则不再让指向缺失代理的规则静默回退。这类改动不起眼，却直接回答了「为什么开着代理却没有生效」。</p>
+        <p>v2rayN 在 11 月推出 <a href="/news/v2rayn-8-0-0/">8.0.0</a>，加入网页管理。截至年底，近期的 8.0 版本仍标为预发布，保守的用户不必急着更换。</p>
+        <h2 id="privacy">ECH 定稿，但还需要时间</h2>
+        <p>3 月发布的 <a href={link('rfc-9849-ech')}>RFC 9849</a> 定义了加密 ClientHello 的方法，目标是减少握手阶段暴露的域名。它不隐藏 IP 地址，也需要网站和浏览器共同支持。把它理解为 HTTPS 的一次补强，比理解为新的匿名工具更准确。参见<a href="/news/rfc-9849-ech/">ECH 隐藏什么，又不隐藏什么</a>。</p>
+        <h2 id="limits">这份综述的局限</h2>
+        <p>记录集中在开源项目和技术标准，原因是它们有可打开的一手来源。服务商的开停、价格变化与地区性网络状况缺少可核实的公开记录，因此没有写入结论。上半年的条目也少于下半年，反映的是整理进度，不是行业节奏。</p>
+        <h2 id="table">全年事件表</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="2026 年事件表，可横向滚动"><table class="grid-table"><thead><tr><th scope="col">日期</th><th scope="col">事件</th><th scope="col">类别</th><th scope="col">来源</th></tr></thead>
+          <tbody>{list.map((e) => <tr><td style="white-space:nowrap">{e.eventDate}</td><td>{e.newsSlug ? <a href={`/news/${e.newsSlug}/`}>{e.title}</a> : e.title}</td><td>{categories[e.category]}</td><td><a href={e.sourceUrl}>{e.sourceName}</a></td></tr>)}</tbody></table></div>
+        <p>其他年份的记录见<a href="/chronicle/">完整时间轴</a>。</p>
+      </article>
+      <nav class="toc" data-spy aria-label="本页目录"><h2>本页目录</h2>{[['merge', '代理与 VPN 融合'], ['migrate', '旧配置到期'], ['client', '客户端修复'], ['privacy', 'ECH 定稿'], ['limits', '综述的局限'], ['table', '全年事件表']].map(([i, l]) => <a href={`#${i}`}>{l}</a>)}</nav>
+    </div>
+  </div>
+</Base>

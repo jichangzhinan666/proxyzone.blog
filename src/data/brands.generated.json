@@ -1,0 +1,4771 @@
+[
+  {
+    "slug": "lingdongyun",
+    "displayName": "灵动云",
+    "englishName": "LingDongYun / LingDong Cloud",
+    "sourceOrder": 1,
+    "aliases": [],
+    "founded": "2026年7月",
+    "officialUrl": null,
+    "affiliateUrl": "https://varnexa.lingdongaff.com/#/?code=LUCcoYub",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "nodesByRegion": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+    "nodeTotal": "60",
+    "lineType": "IEPL 专线 + BGP 智能调度，穿云套餐为 IPLC 专线",
+    "protocols": [
+      "Shadowsocks"
+    ],
+    "ratio": "全节点统一 1x 倍率",
+    "plans": [
+      {
+        "name": "拂风",
+        "kind": "cycle",
+        "trafficGB": 100,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 20
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 57
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 108
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 204
+          },
+          {
+            "period": "两年付",
+            "months": 24,
+            "amount": 384
+          },
+          {
+            "period": "三年付",
+            "months": 36,
+            "amount": 540
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "驭浪",
+        "kind": "cycle",
+        "trafficGB": 300,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 50
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 142.5
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 270
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 510
+          },
+          {
+            "period": "两年付",
+            "months": 24,
+            "amount": 960
+          },
+          {
+            "period": "三年付",
+            "months": 36,
+            "amount": 1350
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "破晓",
+        "kind": "cycle",
+        "trafficGB": 700,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 100
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 285
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 540
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1020
+          },
+          {
+            "period": "两年付",
+            "months": 24,
+            "amount": 1920
+          },
+          {
+            "period": "三年付",
+            "months": 36,
+            "amount": 2700
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "凌霄",
+        "kind": "cycle",
+        "trafficGB": 1500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 180
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 513
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 972
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1836
+          },
+          {
+            "period": "两年付",
+            "months": 24,
+            "amount": 3456
+          },
+          {
+            "period": "三年付",
+            "months": 36,
+            "amount": 4860
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "穿云（IPLC 专线）",
+        "kind": "annual-pack",
+        "trafficGB": 70,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 99
+          }
+        ],
+        "note": "每 30 天刷新",
+        "limited": false
+      },
+      {
+        "name": "闲云",
+        "kind": "data-pack",
+        "trafficGB": 150,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 199
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "惊云",
+        "kind": "data-pack",
+        "trafficGB": 400,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 499
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "飞云",
+        "kind": "data-pack",
+        "trafficGB": 800,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 899
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "至尊私人定制",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 680
+          }
+        ],
+        "note": "独立带宽、专属公网 IP，约 2–3 个工作日交付",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "季付 95 折、半年付 9 折、年付 85 折、两年付 8 折、三年付 75 折"
+    ],
+    "trafficRules": [
+      "周期套餐流量每月重置，未用完的流量不结转到下月",
+      "月内流量用完，可购买同档重置包，价格等于该套餐月付价",
+      "穿云套餐从购买日起每 30 天刷新 70 GB",
+      "所有套餐不限速"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows、macOS、Android（官方客户端），iOS（Nextin 客户端，具体获取方式联系客服）",
+    "subscription": "订阅链接不在用户中心直接显示，所有套餐都可联系客服获取对应的订阅链接",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、HBO、YouTube、TikTok、Abema、Spotify",
+    "ai": "ChatGPT、Claude、Midjourney",
+    "coupon": {
+      "code": "ld888",
+      "discount": "8 折",
+      "appliesTo": "拂风、驭浪、破晓、凌霄四档周期套餐（含长周期）",
+      "excludes": "穿云、不限时流量包、至尊私人定制",
+      "limit": null
+    },
+    "support": {
+      "channels": "Crisp 在线客服、工单、Telegram 公告频道",
+      "hours": "工单 24 小时内回复",
+      "refund": "可申请退款与升级补差价，具体条件以平台指引为准",
+      "trial": "无免费试用",
+      "payment": "支付宝、USDT；微信支付需联系客服咨询"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L99",
+    "confirmed": null
+  },
+  {
+    "slug": "muguang",
+    "displayName": "暮光加速",
+    "englishName": "Twilight",
+    "sourceOrder": 2,
+    "aliases": [],
+    "founded": "2026年6月",
+    "officialUrl": null,
+    "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=J541nwG0",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "nodesByRegion": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+    "nodeTotal": "60",
+    "lineType": "BGP 智能路由 + IPLC 专线出口",
+    "protocols": [
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率",
+    "plans": [
+      {
+        "name": "基础版",
+        "kind": "cycle",
+        "trafficGB": 120,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 20
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 57
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 108
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 204
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "标准版",
+        "kind": "cycle",
+        "trafficGB": 300,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 40
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 114
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 216
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 408
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "旗舰版",
+        "kind": "cycle",
+        "trafficGB": 700,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 100
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 285
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 540
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1020
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "至尊版",
+        "kind": "cycle",
+        "trafficGB": 1500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 180
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 513
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 972
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1836
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "年付轻量版",
+        "kind": "annual-pack",
+        "trafficGB": 70,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 109
+          }
+        ],
+        "note": "每 30 天刷新",
+        "limited": false
+      },
+      {
+        "name": "轻量包",
+        "kind": "data-pack",
+        "trafficGB": 150,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 219
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "标准包",
+        "kind": "data-pack",
+        "trafficGB": 400,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 529
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "大容量包",
+        "kind": "data-pack",
+        "trafficGB": 800,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 959
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "独享私人定制节点",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 680
+          }
+        ],
+        "note": "独立带宽、独立公网 IP，需工单咨询",
+        "limited": false
+      }
+    ],
+    "planNotes": [],
+    "trafficRules": [
+      "周期套餐流量每月重置，未用完的流量不结转到下月",
+      "年付轻量版每 30 天刷新 70 GB",
+      "所有套餐不限速"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows、macOS、iOS、Android",
+    "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Hulu、HBO、Disney+、DAZN",
+    "ai": "ChatGPT、Claude",
+    "coupon": {
+      "code": "mm88",
+      "discount": "8 折",
+      "appliesTo": "周期套餐",
+      "excludes": "年付轻量版",
+      "limit": null
+    },
+    "support": {
+      "channels": "工单",
+      "hours": "24 小时",
+      "refund": "提供退款，具体条件请先询问客服",
+      "trial": "无免费试用",
+      "payment": "支付宝；微信、USDT 需联系客服"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L346",
+    "confirmed": null
+  },
+  {
+    "slug": "breezenet",
+    "displayName": "微风网络",
+    "englishName": "Breezenet",
+    "sourceOrder": 3,
+    "aliases": [],
+    "founded": "2023年",
+    "officialUrl": null,
+    "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=ERPDWCI0",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，53 个节点",
+    "nodesByRegion": "香港 14、日本 14、新加坡 10、美国 10、台湾 5",
+    "nodeTotal": "53",
+    "lineType": "全 IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "ratio": "1x 倍率",
+    "plans": [
+      {
+        "name": "乘风（Riding）",
+        "kind": "cycle",
+        "trafficGB": 200,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 67
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 127
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 240
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "破风（Breaking）",
+        "kind": "cycle",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 55
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 148
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 280
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 528
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "御风（Mastery）",
+        "kind": "cycle",
+        "trafficGB": 1200,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 125
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 337
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 637
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 998
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "清风（Breeze）",
+        "kind": "annual-pack",
+        "trafficGB": 60,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 99
+          }
+        ],
+        "note": "从购买日起每月自动重置",
+        "limited": false
+      },
+      {
+        "name": "微风·不限时",
+        "kind": "data-pack",
+        "trafficGB": 100,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 100
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "信风·不限时",
+        "kind": "data-pack",
+        "trafficGB": 270,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 200
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "长风·不限时",
+        "kind": "data-pack",
+        "trafficGB": 570,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 370
+          }
+        ],
+        "note": "",
+        "limited": false
+      }
+    ],
+    "planNotes": [],
+    "trafficRules": [
+      "周期套餐从购买日起按月重置，未用完的流量不结转到下月",
+      "不限时流量永不过期，用完为止",
+      "所有套餐不限速"
+    ],
+    "devices": "不限同时在线设备数，所有设备共用同一份流量",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows 10 及以上、macOS 10.15 及以上、Android 5.0 及以上、iOS 15 及以上（iOS 通过 Nextin 登录）",
+    "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、HBO Max、TikTok",
+    "ai": "ChatGPT、Claude、Gemini",
+    "coupon": {
+      "code": "weifeng90",
+      "discount": "9 折",
+      "appliesTo": "乘风、破风、御风",
+      "excludes": "清风、微风·不限时、信风·不限时、长风·不限时",
+      "limit": null
+    },
+    "support": {
+      "channels": "用户中心工单（在线客服是否开放以官网为准）",
+      "hours": "7×24 小时在线，夜间由 AI 客服值守",
+      "refund": "不支持退款",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L520",
+    "confirmed": {
+      "date": "2026-12-30",
+      "text": "全部节点为 IPLC 专线，日本节点不另作区分"
+    }
+  },
+  {
+    "slug": "flycat",
+    "displayName": "飞猫云",
+    "englishName": "FlyCat Cloud",
+    "sourceOrder": 4,
+    "aliases": [],
+    "founded": "2023年",
+    "officialUrl": null,
+    "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=Sy0560Tc",
+    "regions": "香港、台湾、日本、新加坡、美国、韩国、马来西亚、越南、菲律宾、泰国、印度、英国、法国、德国、阿根廷等，共 63 个节点",
+    "nodesByRegion": "香港 20、台湾 10、日本 10、新加坡 10、美国 10、韩国 3",
+    "nodeTotal": "63",
+    "lineType": "全 IPLC 专线",
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率，高峰不降速",
+    "plans": [
+      {
+        "name": "星耀版",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 67
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 127
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 240
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "星环版",
+        "kind": "cycle",
+        "trafficGB": 300,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 45
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 121
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 229
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 432
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "银河版",
+        "kind": "cycle",
+        "trafficGB": 600,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 85
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 229
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 433
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 816
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "宇宙版",
+        "kind": "cycle",
+        "trafficGB": 1000,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 150
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 400
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 750
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1360
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "学生版",
+        "kind": "annual-pack",
+        "trafficGB": 50,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 84
+          }
+        ],
+        "note": "每月自动刷新",
+        "limited": false
+      },
+      {
+        "name": "不限时套餐",
+        "kind": "data-pack",
+        "trafficGB": 1000,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 680
+          }
+        ],
+        "note": "用完可付费重置，¥612",
+        "limited": false
+      },
+      {
+        "name": "定制套餐",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 550
+          }
+        ],
+        "note": "独享原生 IP、可选地区、独立带宽，细节以客服报价为准",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "年付 8 折、两年付 7 折、三年付 6 折，长期有效"
+    ],
+    "trafficRules": [
+      "月付从订单付款日起计算流量刷新，年付同样按月刷新",
+      "季付及以上从购买日起每 30 天刷新流量，未用完的流量不结转",
+      "高峰不降速，单节点最高 2.5Gbps"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows、macOS、Android、iOS",
+    "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、TikTok",
+    "ai": "ChatGPT、Claude",
+    "coupon": {
+      "code": "flycat888",
+      "discount": "8 折",
+      "appliesTo": "季付及以上周期套餐",
+      "excludes": "月付",
+      "limit": "新用户专享"
+    },
+    "support": {
+      "channels": "用户中心工单、在线客服",
+      "hours": null,
+      "refund": "需联系客服，根据订单条款处理",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L690",
+    "confirmed": {
+      "date": "2026-12-30",
+      "text": "月付按订单付款时间计算流量刷新，年付按月刷新"
+    }
+  },
+  {
+    "slug": "dalaoyun",
+    "displayName": "大佬云",
+    "englishName": "DalaoYun",
+    "sourceOrder": 5,
+    "aliases": [],
+    "founded": "2026年",
+    "officialUrl": null,
+    "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=VNBNRLZL",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "nodesByRegion": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+    "nodeTotal": "60",
+    "lineType": "IEPL 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "ratio": "周期套餐全节点 1x 倍率",
+    "plans": [
+      {
+        "name": "初云·福利版",
+        "kind": "cycle",
+        "trafficGB": 120,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 19.99
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "初云·进阶版",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "凌云·基础版",
+        "kind": "cycle",
+        "trafficGB": 300,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 43
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 123
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 408
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "御云·高级版",
+        "kind": "cycle",
+        "trafficGB": 600,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 73
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 210
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 696
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "年付活动包",
+        "kind": "annual-pack",
+        "trafficGB": 60,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 96
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "闲云·随心包",
+        "kind": "data-pack",
+        "trafficGB": 78,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 99
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "悠云·长享包",
+        "kind": "data-pack",
+        "trafficGB": 160,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 199
+          }
+        ],
+        "note": "",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "没有半年付"
+    ],
+    "trafficRules": [
+      "周期套餐流量每月重置，未用完的流量不结转到下月",
+      "晚高峰不限速，单节点最高 2.5Gbps"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows、macOS、Android（官方客户端），iOS（通过 Nextin）",
+    "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、TikTok",
+    "ai": "ChatGPT、Claude",
+    "coupon": {
+      "code": "dly888",
+      "discount": "7 折",
+      "appliesTo": "所有套餐",
+      "excludes": null,
+      "limit": "一次性使用"
+    },
+    "support": {
+      "channels": "用户中心工单、Crisp 在线客服（在官网或客户端内咨询）",
+      "hours": "真人即时客服，相关资讯需通过永久官网询问",
+      "refund": "需联系客服申请退款",
+      "trial": "官方不提供试用",
+      "payment": "仅支持支付宝"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L865",
+    "confirmed": null
+  },
+  {
+    "slug": "flyv",
+    "displayName": "飞V",
+    "englishName": "FlyV",
+    "sourceOrder": 6,
+    "aliases": [],
+    "founded": "2026年",
+    "officialUrl": "https://flyv.site",
+    "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=RQu8TVtE",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60个节点",
+    "nodesByRegion": null,
+    "nodeTotal": "60",
+    "lineType": "香港：IEPL 专线；台湾：IEPL 专线；日本：IPLC / IEPL 专线；新加坡：IPLC / IEPL 专线；美国：BGP 直连优化",
+    "protocols": [
+      "Shadowsocks"
+    ],
+    "ratio": "常规会员套餐全节点统一 1x 倍率",
+    "plans": [
+      {
+        "name": "入门方案",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 71.25
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 135
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 255
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "进阶方案",
+        "kind": "cycle",
+        "trafficGB": 380,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 50
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 142.5
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 270
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 510
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "高端方案",
+        "kind": "cycle",
+        "trafficGB": 800,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 110
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 313.5
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 594
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1122
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "商业方案",
+        "kind": "cycle",
+        "trafficGB": 1800,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 190
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 541.5
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 1026
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1938
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "年付标准轻量版",
+        "kind": "annual-pack",
+        "trafficGB": 65,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 99
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "单次轻量版 · 小流量包",
+        "kind": "data-pack",
+        "trafficGB": 130,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 189
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "单次轻量版 · 标准流量包",
+        "kind": "data-pack",
+        "trafficGB": 380,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 479
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "单次轻量版 · 精英流量包",
+        "kind": "data-pack",
+        "trafficGB": 600,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 799
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "原生 IP · 独享黄金专线",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 680
+          }
+        ],
+        "note": "适合 TikTok、跨境电商",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "四档周期套餐均提供季付、半年付、年付、二年付、三年付",
+      "季付约为月付总价的 95%",
+      "半年付约为月付总价的 90%",
+      "年付约为月付总价的 85%"
+    ],
+    "trafficRules": [
+      "周期套餐流量每月重置，未用完的流量不结转到下月",
+      "月内流量用完，可购买同档重置包，价格等于该套餐月付价"
+    ],
+    "devices": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows、macOS、Android、iOS",
+    "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+    "usage": "官方客户端，用飞V 账号登录即可连接，分流规则已内置",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、YouTube Premium、Prime Video、Abema、TVer",
+    "ai": "ChatGPT、Claude、Midjourney、GitHub Copilot 等",
+    "coupon": {
+      "code": "fly20",
+      "discount": "8 折（例如入门方案月付折后约 ¥20）",
+      "appliesTo": "入门、进阶、高端、商业四档周期套餐（含长周期）",
+      "excludes": "年付标准轻量版、不限时流量包、独享黄金专线",
+      "limit": "新用户首单专享，每个账号限用一次"
+    },
+    "support": {
+      "channels": "官网用户中心工单",
+      "hours": "工作时间内处理",
+      "refund": "联系客服确认订单退款条件",
+      "trial": "需联系客服",
+      "payment": "支付宝、微信、USDT（以订单结算页面为准）"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L1034",
+    "confirmed": null
+  },
+  {
+    "slug": "wavenet",
+    "displayName": "浪网",
+    "englishName": "WaveNet",
+    "sourceOrder": 7,
+    "aliases": [],
+    "founded": "2026年7月",
+    "officialUrl": null,
+    "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=auP9Tve0",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "nodesByRegion": "香港 20、台湾 10、日本 10、新加坡 10、美国 10（后台节点统计）",
+    "nodeTotal": "60",
+    "lineType": "企业级 IEPL 专线 + 三网优化 + 智能负载均衡",
+    "protocols": [
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率",
+    "plans": [
+      {
+        "name": "入门",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 30
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 85.5
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 162
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 306
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "进阶",
+        "kind": "cycle",
+        "trafficGB": 400,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 70
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 199.5
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 378
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 714
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "高端",
+        "kind": "cycle",
+        "trafficGB": 800,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 120
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 342
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 648
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1224
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "商业",
+        "kind": "cycle",
+        "trafficGB": 2000,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 200
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 570
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 1080
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 2040
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "年付标准（全 IPLC 专线）",
+        "kind": "annual-pack",
+        "trafficGB": 80,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 119
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "小流量包",
+        "kind": "data-pack",
+        "trafficGB": 180,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 239
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "标准流量包",
+        "kind": "data-pack",
+        "trafficGB": 450,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 569
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "精英流量包",
+        "kind": "data-pack",
+        "trafficGB": 900,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 1099
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "定制线路包",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 680
+          }
+        ],
+        "note": "独享专线、独立公网 IP，约 2–3 个工作日交付",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "季付 95 折、半年付 9 折、年付 85 折"
+    ],
+    "trafficRules": [
+      "流量从购买当日起按月重置，未用完的流量不结转到下月",
+      "当月流量用完可以复购，也支持叠加流量包（价格以官网为准）",
+      "所有套餐不限速"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows 10 及以上、macOS 10.15 及以上、iOS 12.0 及以上、Android 5.0 及以上",
+    "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、HBO、YouTube",
+    "ai": "ChatGPT、Gemini",
+    "coupon": {
+      "code": "lw888",
+      "discount": "8 折",
+      "appliesTo": "常规周期套餐",
+      "excludes": "年付标准",
+      "limit": "新用户首单专享"
+    },
+    "support": {
+      "channels": "Telegram 真人客服、工单",
+      "hours": "在后台咨询客服；客服未第一时间回复时，可提交工单",
+      "refund": "需联系客服",
+      "trial": "需联系客服",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L1223",
+    "confirmed": null
+  },
+  {
+    "slug": "yinxingren",
+    "displayName": "隐形人",
+    "englishName": "Invisible Network",
+    "sourceOrder": 8,
+    "aliases": [],
+    "founded": "2026年",
+    "officialUrl": null,
+    "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=EK3xs9ZO",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "nodesByRegion": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+    "nodeTotal": "60",
+    "lineType": "全节点 IEPL 专线 + BGP 智能优化",
+    "protocols": [
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率",
+    "plans": [
+      {
+        "name": "白银纪元",
+        "kind": "cycle",
+        "trafficGB": 144,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 24
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 68.4
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 129.6
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 244.8
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "黄金序列",
+        "kind": "cycle",
+        "trafficGB": 360,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 48
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 136.8
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 259.2
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 489.6
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "铂金至臻",
+        "kind": "cycle",
+        "trafficGB": 750,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 105
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 299.25
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 567
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1071
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "钻石穹顶",
+        "kind": "cycle",
+        "trafficGB": 1600,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 185
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 527.25
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 999
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1887
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "星耀风暴",
+        "kind": "annual-pack",
+        "trafficGB": 80,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 109
+          }
+        ],
+        "note": "每 30 天刷新",
+        "limited": false
+      },
+      {
+        "name": "小流量包",
+        "kind": "data-pack",
+        "trafficGB": 160,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 229
+          }
+        ],
+        "note": "限 1 台设备",
+        "limited": false
+      },
+      {
+        "name": "标准流量包",
+        "kind": "data-pack",
+        "trafficGB": 420,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 549
+          }
+        ],
+        "note": "限 2 台设备",
+        "limited": false
+      },
+      {
+        "name": "精英流量包",
+        "kind": "data-pack",
+        "trafficGB": 1000,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 1199
+          }
+        ],
+        "note": "限 3 台设备",
+        "limited": false
+      },
+      {
+        "name": "王者定制版（独享带宽）",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 680
+          }
+        ],
+        "note": "",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "季付 95 折、半年付 9 折、年付 85 折"
+    ],
+    "trafficRules": [
+      "周期套餐流量每月重置，未用完的流量不结转到下月",
+      "所有套餐不限速"
+    ],
+    "devices": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "Linux"
+    ],
+    "platformNote": "Windows、macOS、Linux、iOS、Android",
+    "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、Prime Video、BBC、Abema、TVer",
+    "ai": "ChatGPT、GitHub Copilot、Hugging Face",
+    "coupon": {
+      "code": "yxr888",
+      "discount": "8 折",
+      "appliesTo": "全部套餐（个别套餐无法使用时，需联系客服核对）",
+      "excludes": null,
+      "limit": "新用户限用一次"
+    },
+    "support": {
+      "channels": "24 小时客服专线",
+      "hours": "24 小时在线客服",
+      "refund": "支持不满意退款，适用范围以条款为准",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L1392",
+    "confirmed": null
+  },
+  {
+    "slug": "tiziyun",
+    "displayName": "梯子云",
+    "englishName": "LadderCloud",
+    "sourceOrder": 9,
+    "aliases": [],
+    "founded": "2025年",
+    "officialUrl": null,
+    "affiliateUrl": "https://tiziy01.ladderaff.com/#/?code=LGBPYVFE",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "nodesByRegion": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+    "nodeTotal": "60",
+    "lineType": "初阶：基础中转；中阶：BGP 三网入口优化 + 中转出口；高阶：IEPL 专线；顶阶：企业级专线集群",
+    "protocols": [
+      "VLESS"
+    ],
+    "ratio": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+    "plans": [
+      {
+        "name": "初阶网络·基础视界",
+        "kind": "cycle",
+        "trafficGB": 125,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 71.25
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 135
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 255
+          },
+          {
+            "period": "两年付",
+            "months": 24,
+            "amount": 480
+          },
+          {
+            "period": "三年付",
+            "months": 36,
+            "amount": 675
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "中阶加速·极清多线",
+        "kind": "cycle",
+        "trafficGB": 350,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 60
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 171
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 324
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 612
+          },
+          {
+            "period": "两年付",
+            "months": 24,
+            "amount": 1152
+          },
+          {
+            "period": "三年付",
+            "months": 36,
+            "amount": 1620
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "高阶专线·全球智联",
+        "kind": "cycle",
+        "trafficGB": 750,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 110
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 313.5
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 594
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1122
+          },
+          {
+            "period": "两年付",
+            "months": 24,
+            "amount": 2112
+          },
+          {
+            "period": "三年付",
+            "months": 36,
+            "amount": 2970
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "顶阶商业·全球骨干",
+        "kind": "cycle",
+        "trafficGB": 1600,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 190
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 541.5
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 1026
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1938
+          },
+          {
+            "period": "两年付",
+            "months": 24,
+            "amount": 3648
+          },
+          {
+            "period": "三年付",
+            "months": 36,
+            "amount": 5130
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "天梯随行·年度保活方案",
+        "kind": "annual-pack",
+        "trafficGB": 60,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 89
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "永不限时轻量包",
+        "kind": "data-pack",
+        "trafficGB": 120,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 169
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "永不限时标准包",
+        "kind": "data-pack",
+        "trafficGB": 350,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 449
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "永不限时精英包",
+        "kind": "data-pack",
+        "trafficGB": 700,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 849
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "云端独享·私人定制专线",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 680
+          }
+        ],
+        "note": "独享公网 IP、独立带宽，约 2–3 个工作日交付",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "季付 95 折、半年付 9 折、年付 85 折、两年付 8 折、三年付 75 折"
+    ],
+    "trafficRules": [
+      "所有周期套餐每月重置，未用完的流量不结转到下月",
+      "品牌资料写全程不限速"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows、macOS、Android、iOS（官方自研客户端）",
+    "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接，可用于 Clash、Clash Verge、Shadowrocket、sing-box 等",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、YouTube、Disney+、TikTok、Spotify",
+    "ai": "ChatGPT、Claude、Gemini",
+    "coupon": {
+      "code": "tzy888",
+      "discount": "8 折",
+      "appliesTo": "初阶网络·基础视界（125 GB/月）",
+      "excludes": null,
+      "limit": null
+    },
+    "support": {
+      "channels": "在线客服、工单",
+      "hours": "24 小时在线客服",
+      "refund": "未见正式退款政策，以面板条款或客服书面答复为准",
+      "trial": "未见免费试用说明",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L1561",
+    "confirmed": null
+  },
+  {
+    "slug": "wuyoulink",
+    "displayName": "无忧连接",
+    "englishName": "WuyouLink",
+    "sourceOrder": 10,
+    "aliases": [
+      "无忧"
+    ],
+    "founded": "2026年",
+    "officialUrl": null,
+    "affiliateUrl": "https://wep01.worryfreeaff.com/#/?code=FCliUHlf",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "nodesByRegion": "香港 15、台湾 5、日本 10、新加坡 10、美国 10",
+    "nodeTotal": "50",
+    "lineType": "IPLC 专线（舒心为高级 IPLC，省心、MINI 为黄金 IPLC，随心、忘忧与永久不限时包为钻石 IPLC）；顶级专线·钻石无忧链接为 IEPL 专线，单节点峰值 2.5 Gbps",
+    "protocols": [
+      "VLESS",
+      "Trojan",
+      "Hysteria2"
+    ],
+    "ratio": "全线 1x 倍率",
+    "plans": [
+      {
+        "name": "舒心链接",
+        "kind": "cycle",
+        "trafficGB": 160,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 67
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 127
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 240
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "省心链接",
+        "kind": "cycle",
+        "trafficGB": 350,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 45
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 121
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 229
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 432
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "随心链接",
+        "kind": "cycle",
+        "trafficGB": 600,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 77
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 207
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 392
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 739
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "忘忧链接",
+        "kind": "cycle",
+        "trafficGB": 1000,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 117
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 315
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 596
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1123
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "顶级专线·钻石无忧链接（IEPL 专线，原生 IP）",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 79
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 230
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 450
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 800
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "MINI·年付链接（黄金 IPLC 专线）",
+        "kind": "annual-pack",
+        "trafficGB": 50,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 79
+          }
+        ],
+        "note": "每月自动刷新流量",
+        "limited": false
+      },
+      {
+        "name": "100G 永久不限时·无忧链接",
+        "kind": "data-pack",
+        "trafficGB": 100,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 98
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "300G 永久不限时·无忧链接",
+        "kind": "data-pack",
+        "trafficGB": 300,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 268
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "1TB 永久不限时·无忧链接",
+        "kind": "data-pack",
+        "trafficGB": 1000,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 680
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "无忧专业级定制套餐",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 680
+          }
+        ],
+        "note": "专属定制节点、独享原生 IP、独立带宽，线路与地区需联系客服确认；适合跨境电商、TikTok 直播、社媒推广、远程办公",
+        "limited": false
+      }
+    ],
+    "planNotes": [],
+    "trafficRules": [
+      "周期套餐流量每月重置，未用完的流量不结转到下月",
+      "顶级专线·钻石无忧链接每 30 天刷新流量",
+      "所有套餐不限速"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows、macOS、iOS、Android",
+    "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Hulu、HBO、Disney+、HUGO、YouTube、TikTok",
+    "ai": "ChatGPT、Gemini",
+    "coupon": {
+      "code": "wuyou666",
+      "discount": "8 折",
+      "appliesTo": "舒心链接（160 GB/月，月付 ¥25）",
+      "excludes": "MINI·年付链接",
+      "limit": null
+    },
+    "support": {
+      "channels": "在线客服",
+      "hours": "7×24 小时在线，夜间由 AI 客服值守",
+      "refund": "依实际订单条件处理，以客服答复为准",
+      "trial": "无免费试用，可购买常规月付套餐体验",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据与官网套餐页截图",
+      "checkedAt": "2026-12-13",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L1737",
+    "confirmed": null
+  },
+  {
+    "slug": "firefly",
+    "displayName": "Firefly",
+    "englishName": "Firefly",
+    "sourceOrder": 11,
+    "aliases": [],
+    "founded": "2026年",
+    "officialUrl": null,
+    "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=xoDD1QBg",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，49 个节点",
+    "nodesByRegion": "香港 15、台湾 5、日本 10、新加坡 10、美国 9（共 49 个）",
+    "nodeTotal": "49",
+    "lineType": "IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "ratio": "1.0x",
+    "plans": [
+      {
+        "name": "Lite",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 67
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 240
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "Plus",
+        "kind": "cycle",
+        "trafficGB": 300,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 45
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 121
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 432
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "Blaze",
+        "kind": "cycle",
+        "trafficGB": 600,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 85
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 229
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 816
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "Nova",
+        "kind": "cycle",
+        "trafficGB": 1000,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 150
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 400
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1360
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "年付版",
+        "kind": "annual-pack",
+        "trafficGB": 60,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 96
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "不限时套餐",
+        "kind": "data-pack",
+        "trafficGB": 100,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 100
+          }
+        ],
+        "note": "",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "没有半年付"
+    ],
+    "trafficRules": [
+      "周期套餐流量每月重置，未用完的流量不结转到下月",
+      "所有套餐不限速"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows 10 及以上、macOS 10.15 及以上、Android 5.0 及以上、iOS 12.0 及以上",
+    "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "YouTube、Netflix、Disney+、HBO",
+    "ai": "ChatGPT、Gemini、Meta AI",
+    "coupon": {
+      "code": "firefly",
+      "discount": "8 折",
+      "appliesTo": "Lite、Plus、Blaze、Nova",
+      "excludes": "年付版",
+      "limit": "新用户专享"
+    },
+    "support": {
+      "channels": "在线客服",
+      "hours": "7×24 小时在线，夜间由 AI 客服值守",
+      "refund": "通过工单申请，以客服答复为准",
+      "trial": "无免费试用，可购买最低月付套餐体验",
+      "payment": "支付宝、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L1906",
+    "confirmed": null
+  },
+  {
+    "slug": "quanqiuyun",
+    "displayName": "全球云",
+    "englishName": "QuanQiu Cloud",
+    "sourceOrder": 12,
+    "aliases": [
+      "GlobalCloud"
+    ],
+    "founded": "2026年",
+    "officialUrl": null,
+    "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=dNDKX0yU",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "nodesByRegion": "香港 20、台湾 10、日本 10、新加坡 10、美国 10（其他地区需联系客服增加）",
+    "nodeTotal": "60",
+    "lineType": "BGP 智能优化 + 专线出口；轻量版为 IPLC 专线",
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率",
+    "plans": [
+      {
+        "name": "入门方案",
+        "kind": "cycle",
+        "trafficGB": 120,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 20
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 54
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 102
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 192
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "进阶方案",
+        "kind": "cycle",
+        "trafficGB": 300,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 40
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 108
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 204
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 384
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "高端方案",
+        "kind": "cycle",
+        "trafficGB": 700,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 100
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 270
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 510
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 960
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "商业方案",
+        "kind": "cycle",
+        "trafficGB": 1500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 180
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 486
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 918
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1728
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "轻量版（全 IPLC 专线）",
+        "kind": "annual-pack",
+        "trafficGB": 59,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 99
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "不限时轻量包",
+        "kind": "data-pack",
+        "trafficGB": 100,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 100
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "不限时标准包",
+        "kind": "data-pack",
+        "trafficGB": 400,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 360
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "不限时大容量包",
+        "kind": "data-pack",
+        "trafficGB": 800,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 700
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "独享私人专线节点",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 680
+          }
+        ],
+        "note": "独立带宽、独立公网 IP，约 2–3 个工作日交付",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "季付 9 折、半年付 85 折、年付 8 折、两年付 7 折、三年付 6 折"
+    ],
+    "trafficRules": [
+      "周期套餐按月重置流量（自然月 1 日或购买日重置，以账户显示为准），未用完的流量不结转到下月",
+      "所有套餐不限速"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "路由器"
+    ],
+    "platformNote": "Windows、macOS、iOS、Android、路由器",
+    "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Hulu、HBO、Disney+、DAZN",
+    "ai": "ChatGPT、Claude",
+    "coupon": {
+      "code": "qq88",
+      "discount": "8 折",
+      "appliesTo": "BGP 智能优化·入门方案（120 GB/月，月付 ¥20）",
+      "excludes": "独享私人专线节点",
+      "limit": "新用户专享"
+    },
+    "support": {
+      "channels": "工单、Telegram",
+      "hours": "7×24 小时",
+      "refund": "以客服答复为准",
+      "trial": "需联系客服询问",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L2072",
+    "confirmed": null
+  },
+  {
+    "slug": "onlyrabbit",
+    "displayName": "唯兔云",
+    "englishName": "OnlyRabbit",
+    "sourceOrder": 13,
+    "aliases": [
+      "V2云"
+    ],
+    "founded": "2025年",
+    "officialUrl": null,
+    "affiliateUrl": "https://fast.v2yunvipaff.com/#/?code=j6Rl9xQZ",
+    "regions": "香港、台湾、日本、新加坡、美国、马来西亚、欧洲，共 7 个地区，65 个节点",
+    "nodesByRegion": "香港 20、台湾 10、日本 10、新加坡 10、美国 10、马来西亚 2、欧洲 3（欧洲为英国、德国、法国各 1 个）",
+    "nodeTotal": "65",
+    "lineType": "全 IPLC 专线；年付加强专线为 IEPL；另有备用直连节点",
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率",
+    "plans": [
+      {
+        "name": "普通版",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 19.9
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 53.9
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 101.9
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 191.9
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "进阶版",
+        "kind": "cycle",
+        "trafficGB": 200,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 29.9
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 80.9
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 152.9
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 286.9
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "专业版",
+        "kind": "cycle",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 59.9
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 161.9
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 305.9
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 547.9
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "至尊版",
+        "kind": "cycle",
+        "trafficGB": 1000,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 119.9
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 323.9
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 611.9
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1150.9
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "节假日限时",
+        "kind": "cycle",
+        "trafficGB": 100,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 14.9
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 40.9
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 75.9
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 149.9
+          }
+        ],
+        "note": "限时开放",
+        "limited": true
+      },
+      {
+        "name": "年付版限量款（全 IPLC 专线）",
+        "kind": "annual-pack",
+        "trafficGB": 45,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 79.9
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "年付加强专线（IEPL）",
+        "kind": "annual-pack",
+        "trafficGB": 75,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 120
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "永久不限时",
+        "kind": "data-pack",
+        "trafficGB": 100,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 100
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "永久不限时",
+        "kind": "data-pack",
+        "trafficGB": 200,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 160
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "永久不限时",
+        "kind": "data-pack",
+        "trafficGB": 500,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 340
+          }
+        ],
+        "note": "续费重置 9 折",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "年付 8 折、两年付 7 折、三年付 6 折，节日活动可再打折"
+    ],
+    "trafficRules": [
+      "周期套餐流量每月重置，未用完的流量不结转到下月",
+      "所有套餐不限速"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows、macOS、iOS、Android",
+    "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Hulu、HBO、Disney+、HUGO",
+    "ai": "ChatGPT、Gemini",
+    "coupon": {
+      "code": "rabbit",
+      "discount": "9 折",
+      "appliesTo": "普通版、进阶版、专业版、至尊版",
+      "excludes": "年付版限量款、年付加强专线",
+      "limit": "新用户专享"
+    },
+    "support": {
+      "channels": "在线客服",
+      "hours": "全天在线",
+      "refund": "依实际订单处理，不公布固定比例和期限",
+      "trial": "无免费试用，可购买普通版月付套餐体验",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L2246",
+    "confirmed": null
+  },
+  {
+    "slug": "civetnet",
+    "displayName": "灵猫网络",
+    "englishName": "CivetNet",
+    "sourceOrder": 14,
+    "aliases": [
+      "灵猫"
+    ],
+    "founded": "2026年",
+    "officialUrl": null,
+    "affiliateUrl": "https://vip02.civetaff.com/#/?code=V5tYYZpW",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "nodesByRegion": "香港 15、台湾 5、日本 10、新加坡 10、美国 10",
+    "nodeTotal": "50",
+    "lineType": "全 IPLC 专线",
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率",
+    "plans": [
+      {
+        "name": "Small",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 65
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 195
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "Big",
+        "kind": "cycle",
+        "trafficGB": 300,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 45
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 125
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 295
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "年付小包",
+        "kind": "annual-pack",
+        "trafficGB": 45,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 85
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "大流量定制（直播、电商专线）",
+        "kind": "custom",
+        "trafficGB": null,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 999
+          }
+        ],
+        "note": "细节以客服报价为准",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "没有半年付"
+    ],
+    "trafficRules": [
+      "按订单日每月自动重置流量",
+      "流量用完可购买加油包补充",
+      "不限速，最大带宽 1000Mbps"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows、macOS、iOS、Android",
+    "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Hulu、HBO、Disney+、HUGO",
+    "ai": "ChatGPT、Gemini",
+    "coupon": {
+      "code": "lingmao",
+      "discount": "8 折",
+      "appliesTo": "Small、Big",
+      "excludes": "年付小包",
+      "limit": null
+    },
+    "support": {
+      "channels": "在线客服、工单（增加节点需提交工单）",
+      "hours": "全天在线",
+      "refund": "未公布正式退款条款，需咨询客服",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L2417",
+    "confirmed": null
+  },
+  {
+    "slug": "kuajieyun",
+    "displayName": "跨界云",
+    "englishName": "KuaJie",
+    "sourceOrder": 15,
+    "aliases": [
+      "跨界"
+    ],
+    "founded": "2023年",
+    "officialUrl": null,
+    "affiliateUrl": "https://vip02.kuajieaff.com/#/?code=RRYaGiux",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "nodesByRegion": "香港 15、台湾 5、日本 10、新加坡 10、美国 10",
+    "nodeTotal": "50",
+    "lineType": "IPLC 专线",
+    "protocols": [
+      "Shadowsocks",
+      "VLESS",
+      "Trojan"
+    ],
+    "ratio": "所有节点 1x 倍率",
+    "plans": [
+      {
+        "name": "轻云 Lite",
+        "kind": "cycle",
+        "trafficGB": 120,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 20
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 54
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 192
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "跃云 Leap",
+        "kind": "cycle",
+        "trafficGB": 330,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 40
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 384
+          }
+        ],
+        "note": "没有季付",
+        "limited": false
+      },
+      {
+        "name": "凌云 Soar",
+        "kind": "cycle",
+        "trafficGB": 830,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 90
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 864
+          }
+        ],
+        "note": "没有季付",
+        "limited": false
+      },
+      {
+        "name": "无界 Infinity",
+        "kind": "cycle",
+        "trafficGB": 1800,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 130
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1248
+          }
+        ],
+        "note": "没有季付",
+        "limited": false
+      },
+      {
+        "name": "跨界年付版",
+        "kind": "annual-pack",
+        "trafficGB": 60,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 96
+          }
+        ],
+        "note": "",
+        "limited": false
+      }
+    ],
+    "planNotes": [],
+    "trafficRules": [
+      "周期套餐从购买日起按月重置流量，未用完的流量不结转到下月",
+      "所有套餐不限速"
+    ],
+    "devices": "不限登录设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows 10 及以上、macOS 10.15 及以上、iOS 12.0 及以上、Android 5.0 及以上",
+    "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Hulu、HBO、Disney+、DAZN",
+    "ai": "ChatGPT、Gemini、Claude",
+    "coupon": {
+      "code": "kuajie",
+      "discount": "8 折",
+      "appliesTo": "全部周期套餐",
+      "excludes": null,
+      "limit": "新用户专享"
+    },
+    "support": {
+      "channels": "在线客服",
+      "hours": "上班时间可咨询",
+      "refund": "可通过工单申请，以客服答复为准",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L2578",
+    "confirmed": null
+  },
+  {
+    "slug": "flashleap",
+    "displayName": "闪跃",
+    "englishName": "FlashLeap",
+    "sourceOrder": 16,
+    "aliases": [],
+    "founded": "2026年",
+    "officialUrl": null,
+    "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=lD8lLXqy",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "nodesByRegion": "香港 15、台湾 5、日本 10、新加坡 10、美国 10",
+    "nodeTotal": "50",
+    "lineType": "全 IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率",
+    "plans": [
+      {
+        "name": "闪动 Flicker",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 24
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 64
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 230
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "飞跃 Leap",
+        "kind": "cycle",
+        "trafficGB": 300,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 44
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 118
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 422
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "瞬移 Teleport",
+        "kind": "cycle",
+        "trafficGB": 600,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 84
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 226
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 806
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "跃迁 Warp",
+        "kind": "cycle",
+        "trafficGB": 1000,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 134
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 369
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1315
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "闪跃年付版",
+        "kind": "annual-pack",
+        "trafficGB": 60,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 96
+          }
+        ],
+        "note": "",
+        "limited": false
+      }
+    ],
+    "planNotes": [],
+    "trafficRules": [
+      "周期套餐流量按月重置",
+      "所有套餐不限速"
+    ],
+    "devices": "全套餐不限设备",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "Linux"
+    ],
+    "platformNote": "Windows、macOS、iOS、Android、Linux",
+    "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、HBO",
+    "ai": "ChatGPT、Claude、Gemini",
+    "coupon": {
+      "code": "shanyue",
+      "discount": "8 折",
+      "appliesTo": "闪动、飞跃、瞬移、跃迁",
+      "excludes": "闪跃年付版",
+      "limit": null
+    },
+    "support": {
+      "channels": "在线客服、工单",
+      "hours": "工单 24 小时内回复",
+      "refund": "可通过工单申请，以客服答复为准",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L2738",
+    "confirmed": null
+  },
+  {
+    "slug": "sogoyun",
+    "displayName": "Sogo云",
+    "englishName": "SOGO Cloud",
+    "sourceOrder": 17,
+    "aliases": [],
+    "founded": "2026年",
+    "officialUrl": null,
+    "affiliateUrl": "https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，55 个节点",
+    "nodesByRegion": "香港 20、台湾 5、日本 10、新加坡 10、美国 10（其他地区需联系客服增加）",
+    "nodeTotal": "55",
+    "lineType": "IEPL 专线 + 三网 BGP 优化",
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率",
+    "plans": [
+      {
+        "name": "基础版",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 65
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 120
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 250
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "优选版",
+        "kind": "cycle",
+        "trafficGB": 350,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 45
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 125
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 245
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 485
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "强化版",
+        "kind": "cycle",
+        "trafficGB": 550,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 80
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 230
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 450
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 850
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "顶配版",
+        "kind": "cycle",
+        "trafficGB": 1100,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 150
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 440
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 870
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1750
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "小包·年付版",
+        "kind": "annual-pack",
+        "trafficGB": 60,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 98
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "基础餐不限时版",
+        "kind": "data-pack",
+        "trafficGB": 120,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 120
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "优选餐不限时版",
+        "kind": "data-pack",
+        "trafficGB": 250,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 220
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "强化餐不限时版",
+        "kind": "data-pack",
+        "trafficGB": 500,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 450
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "至尊餐不限时版",
+        "kind": "data-pack",
+        "trafficGB": 1000,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 850
+          }
+        ],
+        "note": "",
+        "limited": false
+      }
+    ],
+    "planNotes": [],
+    "trafficRules": [
+      "每 30 天刷新流量",
+      "所有套餐不限速"
+    ],
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "路由器"
+    ],
+    "platformNote": "Windows、macOS、iOS、Android、主流软路由",
+    "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、HBO Max、Hulu、YouTube Premium",
+    "ai": "ChatGPT、Claude、Midjourney",
+    "coupon": {
+      "code": "SOGO10000",
+      "discount": "8 折",
+      "appliesTo": "基础版（150 GB/月，月付 ¥25）",
+      "excludes": null,
+      "limit": null
+    },
+    "support": {
+      "channels": "工单",
+      "hours": "24 小时在线客服",
+      "refund": "不支持退款",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L2897",
+    "confirmed": null
+  },
+  {
+    "slug": "stardream",
+    "displayName": "星岛梦",
+    "englishName": "StarDream",
+    "sourceOrder": 18,
+    "aliases": [],
+    "founded": "2025年10月",
+    "officialUrl": null,
+    "affiliateUrl": "https://vip05.xdmaffvip.com/#/?code=hwCvKvoe",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+    "nodesByRegion": "香港 20、台湾 5、日本 10、新加坡 10、美国 10",
+    "nodeTotal": "50+",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "Shadowsocks"
+    ],
+    "ratio": "全节点 1x 倍率",
+    "plans": [
+      {
+        "name": "超量150G",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 75
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 135
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 240
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "进阶300G",
+        "kind": "cycle",
+        "trafficGB": 300,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 50
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 145
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 270
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 480
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "闪光500G",
+        "kind": "cycle",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 70
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 195
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 385
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 699
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "旗舰1T版",
+        "kind": "cycle",
+        "trafficGB": 1000,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 130
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 370
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 699
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 1249
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "贴心小包（全 IPLC 专线）",
+        "kind": "annual-pack",
+        "trafficGB": 60,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 96
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "永久不限时 100",
+        "kind": "data-pack",
+        "trafficGB": 100,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 100
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "永久不限时 300",
+        "kind": "data-pack",
+        "trafficGB": 300,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 300
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "永久不限时 1TB",
+        "kind": "data-pack",
+        "trafficGB": 1000,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 600
+          }
+        ],
+        "note": "续费 9 折",
+        "limited": false
+      },
+      {
+        "name": "定制套餐",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 680
+          }
+        ],
+        "note": "细节以客服报价为准",
+        "limited": false
+      }
+    ],
+    "planNotes": [
+      "两年付 7 折、三年付 6 折，长期有效"
+    ],
+    "trafficRules": [
+      "每 30 天自动刷新流量",
+      "晚高峰不降速，单节点峰值至 2.5 Gbps（品牌说明）"
+    ],
+    "devices": "不限设备，电脑、手机、路由器可同时在线",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "路由器"
+    ],
+    "platformNote": "Windows、macOS、iOS、Android",
+    "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、HBO Max、YouTube、Spotify、Hulu、TikTok",
+    "ai": "ChatGPT、Copilot、Gemini",
+    "coupon": {
+      "code": "nmw888",
+      "discount": "9 折",
+      "appliesTo": "超量150G（150 GB/月，月付 ¥25）",
+      "excludes": "贴心小包",
+      "limit": "新用户专享"
+    },
+    "support": {
+      "channels": "在线客服、工单",
+      "hours": "全天在线",
+      "refund": "按订单及套餐条款执行，无固定无理由退款承诺",
+      "trial": "需联系客服询问能否试用",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L3064",
+    "confirmed": null
+  },
+  {
+    "slug": "lightspeed",
+    "displayName": "光速云",
+    "englishName": "LightSpeed",
+    "sourceOrder": 19,
+    "aliases": [],
+    "founded": "2020年",
+    "officialUrl": null,
+    "affiliateUrl": "https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A",
+    "regions": "香港、台湾、日本、新加坡、美国、马来西亚、英国、法国、德国、土耳其、泰国、巴西等，共 60+ 个节点",
+    "nodesByRegion": "香港 20、台湾 5、日本 10、新加坡 10、美国 10、马来西亚 2（其余地区官网未标数量）",
+    "nodeTotal": "60+",
+    "lineType": "周期套餐与 147 永久套餐为全 IEPL 专线，轻量B版为全 IPLC 专线，定制套餐为全 IPLC 专线接入",
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率，晚高峰不降速",
+    "plans": [
+      {
+        "name": "极速A版",
+        "kind": "cycle",
+        "trafficGB": 168,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 25
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 74
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 94
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 179
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "流光C版",
+        "kind": "cycle",
+        "trafficGB": 268,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 34
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 96
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 147
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 249
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "量子B版",
+        "kind": "cycle",
+        "trafficGB": 568,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 68
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 198
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 375
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 667
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "无界A版",
+        "kind": "cycle",
+        "trafficGB": 938,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 138
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 398
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 567
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 998
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "轻量B版（全 IPLC 专线）",
+        "kind": "annual-pack",
+        "trafficGB": 69,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 99
+          }
+        ],
+        "note": "从购买日起每 30 天自动刷新",
+        "limited": false
+      },
+      {
+        "name": "致敬斯诺克 147 永久 C 套餐",
+        "kind": "data-pack",
+        "trafficGB": 247,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 147
+          }
+        ],
+        "note": "一次性购买，不按周期刷新",
+        "limited": false
+      },
+      {
+        "name": "定制套餐（美国原生家宽 IP，全 IPLC 专线接入）",
+        "kind": "custom",
+        "trafficGB": 500,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 680
+          }
+        ],
+        "note": "纯净静态 IP；流量、带宽、线路与地区可按需配置，价格随配置调整，详情咨询客服",
+        "limited": false
+      }
+    ],
+    "planNotes": [],
+    "trafficRules": [
+      "周期套餐每 30 天自动刷新流量；轻量B版从购买日起每 30 天自动刷新",
+      "147 永久套餐为一次性流量包，不按周期刷新，流量永久不过期，用完为止",
+      "所有套餐不限速",
+      "单节点最高 2.5 Gbps（品牌说明）"
+    ],
+    "devices": "不限设备，电脑、手机、路由器可同时在线",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "Linux",
+      "路由器"
+    ],
+    "platformNote": "Windows、macOS、iOS、Android、Linux",
+    "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "YouTube、Netflix、Disney+、Hulu、HBO、TikTok",
+    "ai": "ChatGPT、Gemini",
+    "coupon": {
+      "code": "AMM",
+      "discount": "8 折",
+      "appliesTo": "极速A版（168 GB/月，月付 ¥25）",
+      "excludes": "年付；轻量B版、147 永久套餐官网标注不支持优惠打折",
+      "limit": "新用户专享"
+    },
+    "support": {
+      "channels": "工单、Telegram",
+      "hours": "7×24 小时运维支持",
+      "refund": "特殊商品不支持退款",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT"
+    },
+    "evidence": {
+      "basis": "站长核实数据",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L3238",
+    "confirmed": null
+  },
+  {
+    "slug": "shenxing",
+    "displayName": "神行加速",
+    "englishName": "ShenXing（ShenXingYun）",
+    "sourceOrder": 20,
+    "aliases": [],
+    "founded": "2026年9月",
+    "officialUrl": null,
+    "affiliateUrl": "https://a01vipaff.shenxingaff.com/#/?code=jPcNagIs",
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+    "nodesByRegion": "香港 20、台湾 10、日本 10、新加坡 10，另有美国节点",
+    "nodeTotal": "50+",
+    "lineType": "IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "ratio": "全节点 1x 倍率，晚高峰不限速",
+    "plans": [
+      {
+        "name": "神行·性价比包",
+        "kind": "cycle",
+        "trafficGB": 100,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 19.88
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 53.88
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 101.88
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 190.88
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "神行·基础包",
+        "kind": "cycle",
+        "trafficGB": 150,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 24.88
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 67.88
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 126.88
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 238.88
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "神行·进阶包",
+        "kind": "cycle",
+        "trafficGB": 300,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 38.88
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 104.88
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 198.88
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 373.88
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "神行·尊享包",
+        "kind": "cycle",
+        "trafficGB": 666,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "月付",
+            "months": 1,
+            "amount": 68.88
+          },
+          {
+            "period": "季付",
+            "months": 3,
+            "amount": 185.88
+          },
+          {
+            "period": "半年付",
+            "months": 6,
+            "amount": 351.88
+          },
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 661.88
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "神行·年付特惠版",
+        "kind": "annual-pack",
+        "trafficGB": 60,
+        "perMonth": true,
+        "prices": [
+          {
+            "period": "年付",
+            "months": 12,
+            "amount": 96
+          }
+        ],
+        "note": "折合 ¥8/月；不参与 7 折优惠",
+        "limited": false
+      },
+      {
+        "name": "神行·不限时小包",
+        "kind": "data-pack",
+        "trafficGB": 100,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 99
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "神行·不限时大包",
+        "kind": "data-pack",
+        "trafficGB": 333,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 298
+          }
+        ],
+        "note": "",
+        "limited": false
+      },
+      {
+        "name": "神行·不限时至尊包",
+        "kind": "data-pack",
+        "trafficGB": 555,
+        "perMonth": false,
+        "prices": [
+          {
+            "period": "一次性",
+            "months": null,
+            "amount": 489
+          }
+        ],
+        "note": "",
+        "limited": false
+      }
+    ],
+    "planNotes": [],
+    "trafficRules": [
+      "周期套餐从订单付款日起计算流量刷新，年付同样按月刷新",
+      "年付特惠版从购买日起每 30 天自动刷新流量",
+      "不限速，官标最高 500Mbps"
+    ],
+    "devices": "全部套餐不限设备",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformNote": "Windows、macOS、Android（官方客户端），iOS（通过 Nextin）",
+    "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+    "usage": "官方客户端，账号登录即可连接",
+    "clash": "支持",
+    "thirdParty": "支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
+    "streaming": "Netflix、Disney+、YouTube",
+    "ai": "ChatGPT、Gemini、Claude",
+    "coupon": {
+      "code": "sx0077",
+      "discount": "7 折",
+      "appliesTo": "神行·性价比包、基础包、进阶包、尊享包",
+      "excludes": "神行·年付特惠版、不限时流量包",
+      "limit": "新客专享（请勿与客户端识别码 xs0077 混淆）"
+    },
+    "support": {
+      "channels": "面板内在线客服与工单、Telegram 交流群",
+      "hours": null,
+      "refund": "退款条款未公开",
+      "trial": "不提供免费试用，可购买 ¥19.88/月、100 GB 的性价比包付费体验",
+      "payment": "支付宝、微信支付、USDT"
+    },
+    "evidence": {
+      "basis": "品牌资料表与官网套餐页截图",
+      "checkedAt": "2026-12-09",
+      "fileUpdatedAt": "2026-12-23"
+    },
+    "sourceRef": "data/source/brands-2026-12-23.md#L3408",
+    "confirmed": {
+      "date": "2026-12-30",
+      "text": "周期套餐按订单付款时间计算流量刷新，年付按月刷新"
+    }
+  }
+]

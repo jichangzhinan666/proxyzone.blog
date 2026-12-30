@@ -1,0 +1,470 @@
+{
+  "testedAt": "2026-12-30T08:44:33.070Z",
+  "viewports": [
+    "375",
+    "390",
+    "768",
+    "1280",
+    "1440"
+  ],
+  "perf": [
+    {
+      "url": "/",
+      "lcpMs": 2400,
+      "lcpElement": "P.sub",
+      "cls": 0,
+      "interactionMs": 136,
+      "transferKB": 189
+    },
+    {
+      "url": "/airports/",
+      "lcpMs": 2176,
+      "lcpElement": "P.",
+      "cls": 0,
+      "interactionMs": 72,
+      "transferKB": 193
+    },
+    {
+      "url": "/airports/lingdongyun/",
+      "lcpMs": 1540,
+      "lcpElement": "P.",
+      "cls": 0,
+      "interactionMs": 72,
+      "transferKB": 171
+    },
+    {
+      "url": "/chronicle/",
+      "lcpMs": 1428,
+      "lcpElement": "P.",
+      "cls": 0,
+      "interactionMs": 56,
+      "transferKB": 171
+    },
+    {
+      "url": "/proxy/",
+      "lcpMs": 1420,
+      "lcpElement": "P.",
+      "cls": 0,
+      "interactionMs": 56,
+      "transferKB": 171
+    },
+    {
+      "url": "/compare/",
+      "lcpMs": 1156,
+      "lcpElement": "P.",
+      "cls": 0,
+      "interactionMs": 72,
+      "transferKB": 173
+    }
+  ],
+  "results": [
+    {
+      "group": "layout",
+      "name": "54 页 @375px 无横向溢出、无控制台错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "layout",
+      "name": "54 页 @390px 无横向溢出、无控制台错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "layout",
+      "name": "54 页 @768px 无横向溢出、无控制台错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "layout",
+      "name": "54 页 @1280px 无横向溢出、无控制台错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "layout",
+      "name": "54 页 @1440px 无横向溢出、无控制台错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /airports/lingdongyun/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe / @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /airports/breezenet/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /airports/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /chronicle/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /compare/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /chronicle/2026/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /proxy/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /vpn/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /proxy-tools/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /guides/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /guides/how-proxy-requests-work/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /news/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /search/?q=IEPL @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /news/rfc-9849-ech/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /disclosure/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /author/ @375",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe / @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /airports/lingdongyun/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /airports/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /airports/breezenet/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /compare/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /chronicle/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /chronicle/2026/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /proxy/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /proxy-tools/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /vpn/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /guides/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /news/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /guides/how-proxy-requests-work/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /news/rfc-9849-ech/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /search/?q=IEPL @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /disclosure/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "a11y",
+      "name": "axe /author/ @1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "interact",
+      "name": "键盘：首个 Tab 为跳转链接，可到达正文",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "group": "interact",
+      "name": "品牌库：默认 20 家，前三为编辑精选",
+      "pass": true,
+      "detail": "20 家"
+    },
+    {
+      "group": "interact",
+      "name": "移动菜单：展开、Esc 关闭并还原焦点",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "group": "interact",
+      "name": "品牌库：搜索、平台筛选、URL 同步与恢复",
+      "pass": true,
+      "detail": "Trojan 2 家"
+    },
+    {
+      "group": "interact",
+      "name": "品牌库：按价格排序不置顶精选",
+      "pass": true,
+      "detail": "¥19.88 到 ¥30"
+    },
+    {
+      "group": "interact",
+      "name": "品牌库：空结果提示与重置",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "group": "interact",
+      "name": "卡片：20 家均有概况、两种价格、规格、条件、来源",
+      "pass": true,
+      "detail": "禁用脚本时内容齐全"
+    },
+    {
+      "group": "interact",
+      "name": "品牌库：选择两家后进入对比",
+      "pass": true,
+      "detail": "b=flycat,dalaoyun"
+    },
+    {
+      "group": "interact",
+      "name": "卡片：键盘展开与收起，其他卡片不移位",
+      "pass": true,
+      "detail": "1104→3160px"
+    },
+    {
+      "group": "interact",
+      "name": "卡片：测试图展开后才加载",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "group": "interact",
+      "name": "首页精选：加入对比带入品牌库，可清空",
+      "pass": true,
+      "detail": "已选 1 家：暮光加速。再选 1 家即可对比"
+    },
+    {
+      "group": "interact",
+      "name": "首页筛选表单带参数进入品牌库",
+      "pass": true,
+      "detail": "¥20 及以下 7 家"
+    },
+    {
+      "group": "interact",
+      "name": "对比：移动端首列固定、表格可横向滚动",
+      "pass": true,
+      "detail": "滚动 200px 首列偏移 1px"
+    },
+    {
+      "group": "interact",
+      "name": "对比：默认三家、上限四家、下限两家、可分享",
+      "pass": true,
+      "detail": "3→4→2"
+    },
+    {
+      "group": "interact",
+      "name": "时间轴：类别筛选隐藏空年份并更新计数",
+      "pass": true,
+      "detail": "22→2，年份 2"
+    },
+    {
+      "group": "interact",
+      "name": "减少动态：内容立即可见，无过渡",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "group": "interact",
+      "name": "时间轴：滚动联动年份、普通锚点可定位",
+      "pass": true,
+      "detail": "标题距顶 226px"
+    },
+    {
+      "group": "interact",
+      "name": "禁用脚本：核心内容与导航仍可用",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "group": "interact",
+      "name": "未知地址返回 404 状态",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "group": "interact",
+      "name": "站内搜索：有结果、空结果提示、不产生外部请求",
+      "pass": true,
+      "detail": "IEPL 12 条"
+    },
+    {
+      "group": "interact",
+      "name": "品牌页：推广链接属性与 FAQ 键盘展开",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "group": "interact",
+      "name": "移动端可点击目标不小于 24px",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "group": "shots",
+      "name": "17 张截图",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "perf",
+      "name": "/ LCP ≤ 2500ms、CLS ≤ 0.1、交互 ≤ 200ms（实验室，移动端降速）",
+      "pass": true,
+      "detail": "{\"url\":\"/\",\"lcpMs\":2400,\"lcpElement\":\"P.sub\",\"cls\":0,\"interactionMs\":136,\"transferKB\":189}"
+    },
+    {
+      "group": "perf",
+      "name": "/airports/ LCP ≤ 2500ms、CLS ≤ 0.1、交互 ≤ 200ms（实验室，移动端降速）",
+      "pass": true,
+      "detail": "{\"url\":\"/airports/\",\"lcpMs\":2176,\"lcpElement\":\"P.\",\"cls\":0,\"interactionMs\":72,\"transferKB\":193}"
+    },
+    {
+      "group": "perf",
+      "name": "/airports/lingdongyun/ LCP ≤ 2500ms、CLS ≤ 0.1、交互 ≤ 200ms（实验室，移动端降速）",
+      "pass": true,
+      "detail": "{\"url\":\"/airports/lingdongyun/\",\"lcpMs\":1540,\"lcpElement\":\"P.\",\"cls\":0,\"interactionMs\":72,\"transferKB\":171}"
+    },
+    {
+      "group": "perf",
+      "name": "/chronicle/ LCP ≤ 2500ms、CLS ≤ 0.1、交互 ≤ 200ms（实验室，移动端降速）",
+      "pass": true,
+      "detail": "{\"url\":\"/chronicle/\",\"lcpMs\":1428,\"lcpElement\":\"P.\",\"cls\":0,\"interactionMs\":56,\"transferKB\":171}"
+    },
+    {
+      "group": "perf",
+      "name": "/proxy/ LCP ≤ 2500ms、CLS ≤ 0.1、交互 ≤ 200ms（实验室，移动端降速）",
+      "pass": true,
+      "detail": "{\"url\":\"/proxy/\",\"lcpMs\":1420,\"lcpElement\":\"P.\",\"cls\":0,\"interactionMs\":56,\"transferKB\":171}"
+    },
+    {
+      "group": "perf",
+      "name": "/compare/ LCP ≤ 2500ms、CLS ≤ 0.1、交互 ≤ 200ms（实验室，移动端降速）",
+      "pass": true,
+      "detail": "{\"url\":\"/compare/\",\"lcpMs\":1156,\"lcpElement\":\"P.\",\"cls\":0,\"interactionMs\":72,\"transferKB\":173}"
+    }
+  ]
+}

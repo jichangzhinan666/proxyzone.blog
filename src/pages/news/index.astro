@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { categories } from '../../data/events';
+import { iso, zhDate } from '../../lib/site';
+const news = (await getCollection('news')).sort((a, b) => b.data.eventDate.localeCompare(a.data.eventDate));
+---
+<Base title="网络代理资讯与技术动态" og="chronicle" crumbs={[{ label: '资讯' }]}
+  description={`网络代理资讯：解读代理客户端、VPN 协议与互联网标准的 ${news.length} 条技术动态，写明原始发布日期、来源和对普通用户的影响，事实与编辑判断分开。`}>
+  <div class="wrap">
+    <header class="page-head"><h1>网络代理资讯</h1><p>只写能找到原始发布页的动态。每条同时标出事件日期与本站发布日期；本站于 2026 年 12 月开始整理，较早的条目属于补录。</p></header>
+    <h2 class="vh">全部资讯</h2>
+    <div class="stories">{news.map((n) => (
+      <article class="story"><h3><a href={`/news/${n.id}/`}>{n.data.title}</a></h3><p>{n.data.description}</p><p class="small">{categories[n.data.category]}，事件日期 {zhDate(n.data.eventDate)}，本站发布 {iso(n.data.published)}</p></article>
+    ))}</div>
+    <p style="margin-top:28px">更短的事件记录与往年内容，在<a href="/chronicle/">年度观察时间轴</a>。想了解如何判断消息来源，可以读<a href="/guides/reading-proxy-industry-archives/">区分项目发布、品牌公告和独立记录</a>。</p>
+  </div>
+</Base>

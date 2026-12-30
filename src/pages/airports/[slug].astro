@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import MeasurementView from '../../components/MeasurementView.astro';
+import { brands, kindLabel, lowestMonthly, lowestAnnual, measurementOf, refundLabel, relationLabel, traffic, yuan, type Brand, type Plan } from '../../lib/brands';
+import { SITE, abs, zhDate } from '../../lib/site';
+
+export function getStaticPaths() { return brands.map((b) => ({ params: { slug: b.slug }, props: { b } })); }
+const { b } = Astro.props as { b: Brand };
+const low = lowestMonthly(b);
+const annual = lowestAnnual(b);
+const m = measurementOf(b.slug);
+const of = (k: Plan['kind']) => b.plans.filter((p) => p.kind === k);
+const cycle = of('cycle');
+const periods = ['月付', '季付', '半年付', '年付', '两年付', '三年付'].filter((x) => cycle.some((p) => p.prices.some((q) => q.period === x)));
+const price = (p: Plan, period: string) => p.prices.find((x) => x.period === period)?.amount;
+const others = (['annual-pack', 'data-pack', 'custom'] as const).filter((k) => of(k).length);
+// 资料中无法识别的平台名不展示，见 docs/source-audit.md
+const streaming = (b.streaming ?? '').split('、').filter((s) => s && s !== 'HUGO').join('、');
+const names = [b.englishName !== b.displayName && b.englishName, ...b.aliases].filter(Boolean).join('，又称 ');
+const at = b.sourceOrder % brands.length;
+const more = brands.filter((x) => x.slug !== b.slug).map((x) => ({ x, d: Math.abs(lowestMonthly(x).amount - low.amount) + (x.protocols.join() === b.protocols.join() ? 0 : 2) + ((x.sourceOrder + at) % 7) / 10 })).sort((p, q) => p.d - q.d).slice(0, 3).map((o) => o.x);
+const toc = [['plans', '价格与套餐'], ['compat', '客户端与协议'], ['source', '来源与核实记录'], ['test', '测速证据'], ['fit', '适合与不适合'], ['disclosure', '推荐说明与披露'], ['faq', '常见问题']];
+const desc = `${b.displayName}资料档案：最低月付 ${yuan(low.amount)}，含 ${low.plan.trafficGB} GB${annual ? `，年付 ${yuan(annual.amount)} 起` : ''}；协议为 ${b.protocols.join('、')}。整理套餐价格、优惠码限制、退款说明与测试记录，资料核实于 ${b.evidence.checkedAt}。`;
+---
+<Base title={`${b.displayName}资料档案：套餐、客户端与更新时间`} description={desc} og="airports" type="article" published={SITE.published} modified={SITE.published}
+  crumbs={[{ href: '/airports/', label: '机场推荐' }, { label: b.displayName }]}
+  schema={[{ '@type': 'WebPage', '@id': abs(`/airports/${b.slug}/`), name: `${b.displayName}服务资料档案`, description: desc, inLanguage: 'zh-CN', datePublished: SITE.published, dateModified: SITE.published, isPartOf: { '@id': `${SITE.url}/#website` } }]}>
+  <div class="wrap">
+    <div class="brand-top">
+      <header class="page-head">
+        <h1>{b.displayName}服务资料档案</h1>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><span class:list={['tag', b.ed.relation === 'self' && 'self']}>{relationLabel(b)}</span>{b.ed.pick && <span class="tag on">编辑精选第 {b.ed.pick.order} 位</span>}{names && <span class="tag">{names}</span>}</div>
+        <p style="color:var(--ink)">{b.ed.lead}</p>
+        <p class="byline"><span>署名：{SITE.byline}</span><span>发布：{SITE.published}</span><span>品牌资料核实：{b.evidence.checkedAt}</span></p>
+      </header>
+      <aside class="panel" aria-label="关键信息">
+        <dl>
+          <div><dt>最低月付</dt><dd class="num">{yuan(low.amount)}，{low.plan.trafficGB} GB</dd></div>
+          {annual && <div><dt>最低年付总额</dt><dd class="num">{yuan(annual.amount)}，{traffic(annual.plan)}</dd></div>}
+          <div><dt>成立时间</dt><dd>{b.founded ? `${b.founded}（资料标注）` : '待核实'}</dd></div>
+          <div><dt>节点总数</dt><dd>{b.nodeTotal ?? '待核实'}</dd></div>
+          <div><dt>退款</dt><dd>{refundLabel[b.ed.refund]}</dd></div>
+          <div><dt>付款方式</dt><dd>{b.support.payment ?? '待核实'}</dd></div>
+        </dl>
+        <a class="btn solid" href={b.affiliateUrl} target="_blank" rel="sponsored nofollow noopener">前往{b.displayName}（推广链接）</a>
+        <p class="small">{b.ed.relation === 'self' ? '该品牌是本站关联 / 自营品牌，购买会使本站直接受益。' : '通过此链接购买，本站可能获得佣金。'}链接在新标签页打开，价格以结算页为准。</p>
+      </aside>
+    </div>
+
+    <div class="reading">
+      <div class="prose">
+        <h2 id="plans">价格与套餐</h2>
+        {b.ed.planAdvice.map((t) => <p>{t}</p>)}
+        <h3>周期套餐</h3>
+        <div class="scroll" tabindex="0" role="region" aria-label={`${b.displayName}周期套餐价格，可横向滚动`}>
+          <table class="grid-table nums"><thead><tr><th scope="col">套餐</th><th scope="col">流量</th>{periods.map((x) => <th scope="col">{x}</th>)}<th scope="col">月付单价</th>{periods.includes('年付') && <th scope="col">年付折算月均</th>}</tr></thead>
+            <tbody>{cycle.map((p) => { const mo = price(p, '月付'), y = price(p, '年付'); return (
+              <tr><th scope="row">{p.name}{p.note && <><br /><span class="small muted">{p.note}</span></>}</th><td>{traffic(p)}</td>{periods.map((x) => <td>{price(p, x) ? yuan(price(p, x)!) : '无'}</td>)}<td>{mo ? `约 ¥${(mo / p.trafficGB!).toFixed(2)}/GB` : '无'}</td>{periods.includes('年付') && <td>{y ? `约 ¥${(y / 12).toFixed(1)}` : '无'}</td>}</tr>
+            ); })}</tbody></table>
+        </div>
+        <p class="small muted">金额为人民币，表内各周期价格是一次性支付的总额。「年付折算月均」只用于比较，不能按月支付。{b.planNotes.length > 0 && `品牌说明：${b.planNotes.join('；')}。`}</p>
+        {others.map((k) => (
+          <>
+            <h3>{kindLabel[k]}</h3>
+            <div class="scroll" tabindex="0" role="region" aria-label={`${b.displayName}${kindLabel[k]}，可横向滚动`}>
+              <table class="grid-table"><thead><tr><th scope="col">名称</th><th scope="col">流量</th><th scope="col">实际付款</th>{k !== 'custom' && <th scope="col">每 GB</th>}<th scope="col">说明</th></tr></thead>
+                <tbody>{of(k).map((p) => { const x = p.prices[0]!; return (
+                  <tr><th scope="row">{p.name}</th><td>{traffic(p)}</td><td>{yuan(x.amount)}{x.period === '年付' ? '/年' : x.period === '月付' ? '/月' : '，一次性'}</td>{k !== 'custom' && <td>约 ¥{(x.amount / (p.trafficGB! * (k === 'annual-pack' ? 12 : 1))).toFixed(2)}</td>}<td>{p.note || (k === 'data-pack' ? '流量不过期，用完为止' : '无附加说明')}</td></tr>
+                ); })}</tbody></table>
+            </div>
+          </>
+        ))}
+        <h3>流量规则与优惠码</h3>
+        <ul>{b.trafficRules.map((r) => <li>{r}</li>)}</ul>
+        <p>优惠码 <code class="coupon">{b.coupon.code}</code>，{b.coupon.discount!.replace(/（.*）/, '')}。适用于{b.coupon.appliesTo}{b.coupon.excludes && `；不适用于${b.coupon.excludes}`}{b.coupon.limit && `；${b.coupon.limit}`}。资料没有写明有效期，是否生效以结算页金额为准。</p>
+
+        <h2 id="compat">客户端与协议</h2>
+        <div class="scroll"><table class="grid-table" style="min-width:0"><tbody>
+          <tr><th scope="row">支持平台</th><td>{b.platformNote}</td></tr>
+          <tr><th scope="row">设备数</th><td>{b.devices}</td></tr>
+          <tr><th scope="row">协议</th><td>{b.protocols.join('、')}</td></tr>
+          <tr><th scope="row">线路标注</th><td>{b.lineType}</td></tr>
+          <tr><th scope="row">节点地区</th><td>{b.regions}</td></tr>
+          {b.nodesByRegion && <tr><th scope="row">地区节点数</th><td>{b.nodesByRegion}</td></tr>}
+          <tr><th scope="row">流量倍率</th><td>{b.ratio}</td></tr>
+          <tr><th scope="row">第三方客户端</th><td>支持导入 Clash、Shadowrocket 等。{b.subscription}</td></tr>
+          <tr><th scope="row">流媒体与 AI</th><td>品牌标注：{streaming}；{b.ai}。可用性会变化，本站没有逐项测试。</td></tr>
+        </tbody></table></div>
+        <p>还没有选好客户端，可以查看<a href="/proxy-tools/">代理工具目录</a>。线路名称的含义见<a href="/nodes/">机场节点与线路知识</a>。</p>
+
+        <h2 id="source">来源与核实记录</h2>
+        <ul>
+          <li>资料来源：站长提供的品牌资料文件，更新于 {zhDate(b.evidence.fileUpdatedAt)}。</li>
+          <li>核实方式：依据{b.evidence.basis}，核对于 {zhDate(b.evidence.checkedAt)}。这是站长核对，不是第三方独立审计。</li>
+          {b.confirmed && <li>站长补充确认（{b.confirmed.date}）：{b.confirmed.text}。</li>}
+          <li>官方网址：{b.officialUrl ? <a href={b.officialUrl} rel="nofollow noopener">{b.officialUrl.replace('https://', '')}</a> : '资料中只有推广链接，没有单独列出官网地址，待补充'}。</li>
+          <li>客服：{b.support.channels}{b.support.hours && `；${b.support.hours}`}。</li>
+          <li>退款与试用：{b.support.refund}；{b.support.trial}。</li>
+        </ul>
+        {b.ed.gaps && <><h3>资料缺口与冲突</h3><ul>{b.ed.gaps.map((g) => <li>{g}</li>)}</ul></>}
+
+        <h2 id="test">测速证据</h2>
+        {m ? <MeasurementView m={m} name={b.displayName} /> : <p>暂无可核实的实测。目前没有数据自洽、可以采用的{b.displayName}测试记录，因此不提供速度或稳定性结论。可以在月付期内按照<a href="/guides/latency-throughput-stability/">五天自测方法</a>自行判断。</p>}
+
+        <h2 id="fit">适合与不适合</h2>
+        <div class="fitgrid"><div><h3 style="margin-top:0">可以考虑</h3><ul>{b.ed.fit.map((x) => <li>{x}</li>)}</ul></div><div><h3 style="margin-top:0">不太适合</h3><ul>{b.ed.notFit.map((x) => <li>{x}</li>)}</ul></div></div>
+
+        <h2 id="disclosure">推荐说明与商业披露</h2>
+        <p>{b.ed.pick ? `${b.displayName}是编辑精选第 ${b.ed.pick.order} 位，由编辑指定，不是测试得分。理由：${b.ed.pick.reason}` : `${b.displayName}没有进入编辑精选。它在品牌库中的位置取决于资料导入顺序，不代表名次。`}</p>
+        <p>{b.ed.relation === 'self' ? '该品牌是本站关联 / 自营品牌，本站对它的评价存在直接利益关系。请把本页当作带有立场的资料，并与其他品牌对照后再决定。' : `本站与${b.displayName}存在推广合作，本页的品牌链接带有推广标识。`}完整说明见<a href="/disclosure/">推广关系声明</a>。</p>
+
+        <h2 id="faq">{b.displayName}常见问题</h2>
+        <Faq items={b.ed.faqs} />
+
+        <h2>继续阅读</h2>
+        <ul>
+          <li><a href={`/compare/?b=${[b, ...more.slice(0, 2)].map((x) => x.slug).join(',')}`}>把{b.displayName}与{more.slice(0, 2).map((x) => x.displayName).join('、')}并排对比</a></li>
+          <li>价格接近的档案：{more.map((x, i) => <>{i > 0 && '、'}<a href={`/airports/${x.slug}/`}>{x.displayName}</a></>)}</li>
+          <li><a href="/guides/choose-proxy-service/">机场套餐怎么选：付款前的核对清单</a></li>
+        </ul>
+      </div>
+      <nav class="toc" data-spy aria-label="本页目录"><h2>本页目录</h2>{toc.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
+    </div>
+  </div>
+</Base>

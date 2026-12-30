@@ -1,0 +1,106 @@
+---
+import BrandCard from './BrandCard.astro';
+import { brands } from '../lib/brands';
+const platforms = ['Windows', 'macOS', 'Android', 'iOS', 'Linux', '路由器'];
+---
+<div data-library>
+  <form class="filters js-only" aria-label="筛选品牌">
+    <div class="row">
+      <label class="field grow">搜索品牌、线路或协议<input type="search" name="q" placeholder="例如 灵动云、IEPL、Trojan" /></label>
+      <label class="field">最低月付
+        <select name="price"><option value="">不限</option><option value="20">¥20 及以下</option><option value="25">¥25 及以下</option><option value="over">高于 ¥25</option></select></label>
+      <label class="field">付款方式
+        <select name="period"><option value="">不限</option><option>季付</option><option>半年付</option><option>年付</option><option>两年付</option><option>不过期流量包</option></select></label>
+      <label class="field">资料状态
+        <select name="state"><option value="">不限</option><option value="evidence">有测速或延迟记录</option><option value="refund">写明可申请退款</option></select></label>
+      <label class="field">排序
+        <select name="sort"><option value="">编辑顺序</option><option value="price">最低月付，从低到高</option><option value="annual">最低年付总额，从低到高</option><option value="traffic">单档最大流量，从高到低</option><option value="checked">最近核实在前</option></select></label>
+    </div>
+    <fieldset class="chips"><legend>平台（可多选）</legend>
+      {platforms.map((p) => <label class="chip"><input type="checkbox" name="platform" value={p} /><span>{p}</span></label>)}
+    </fieldset>
+  </form>
+  <div class="result-line"><p aria-live="polite" data-result>共 {brands.length} 家品牌</p><p>除前三家编辑精选外，其余按资料导入顺序排列，不代表名次。</p></div>
+  <div class="cards">{brands.map((b, i) => <BrandCard brand={b} index={i} />)}</div>
+  <div class="empty" hidden data-empty><p>没有同时符合这些条件的品牌。</p><button class="btn sm" type="button" data-reset style="margin-top:14px">清除筛选</button></div>
+  <div class="tray" hidden data-tray><p data-tray-text aria-live="polite"></p><div class="tray-act"><button class="btn sm" type="button" data-tray-clear>清空</button><a class="btn sm" href="/compare/" data-tray-link>开始对比</a></div></div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-library]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const grid = root.querySelector('.cards')!;
+    const cards = [...grid.querySelectorAll<HTMLElement>('.card')];
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const KEYS = ['q', 'price', 'period', 'state', 'sort'];
+    const num = (v?: string) => (v ? Number(v) : Infinity);
+
+    // 展开一张卡时锁定其余卡片的高度，同排卡片不会跟着拉长或移位
+    const unlock = () => cards.forEach((c) => (c.style.minHeight = ''));
+    const free = () => { if (!grid.querySelector('details[open]')) { grid.classList.remove('free'); unlock(); } };
+    grid.addEventListener('click', (e) => {
+      if (!(e.target as Element).closest('summary') || grid.classList.contains('free')) return;
+      cards.map((c) => [c, c.offsetHeight] as const).forEach(([c, h]) => { if (h) c.style.minHeight = `${h}px`; });
+      grid.classList.add('free');
+    });
+    let width = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; unlock(); free(); } });
+
+    const apply = (sync = true) => {
+      free();
+      const d = new FormData(form);
+      const get = (k: string) => String(d.get(k) ?? '').trim();
+      const plats = d.getAll('platform').map(String);
+      const words = get('q').toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const c of cards) {
+        const p = num(c.dataset.price);
+        const ok = words.every((w) => c.dataset.search!.includes(w))
+          && (!get('price') || (get('price') === 'over' ? p > 25 : p <= Number(get('price'))))
+          && (!get('period') || c.dataset.periods!.split(',').includes(get('period')))
+          && (!get('state') || (get('state') === 'evidence' ? c.dataset.evidence === 'yes' : c.dataset.refund === 'yes'))
+          && plats.every((x) => c.dataset.platforms!.split(',').includes(x));
+        c.hidden = !ok; if (ok) n++;
+      }
+      const s = get('sort');
+      const by = (a: HTMLElement, b: HTMLElement) => {
+        const v = s === 'price' ? num(a.dataset.price) - num(b.dataset.price) : s === 'annual' ? num(a.dataset.annual) - num(b.dataset.annual)
+          : s === 'traffic' ? Number(b.dataset.traffic) - Number(a.dataset.traffic) : s === 'checked' ? b.dataset.checked!.localeCompare(a.dataset.checked!) : 0;
+        return v || Number(a.dataset.index) - Number(b.dataset.index);
+      };
+      // 顺序没有变化时不动 DOM，避免整个列表重新排版
+      const next = [...cards].sort(by);
+      if (next.some((c, i) => grid.children[i] !== c)) grid.append(...next);
+      q('[data-result]').textContent = n === cards.length ? `共 ${n} 家品牌` : `符合条件 ${n} 家，共 ${cards.length} 家`;
+      q<HTMLElement>('[data-empty]').hidden = n > 0;
+      if (sync) {
+        const u = new URLSearchParams();
+        KEYS.forEach((k) => get(k) && u.set(k, get(k))); plats.forEach((x) => u.append('platform', x));
+        history.replaceState(null, '', `${location.pathname}${u.size ? `?${u}` : ''}${location.hash}`);
+      }
+    };
+    // 从地址栏恢复筛选条件，便于分享
+    const init = new URLSearchParams(location.search);
+    KEYS.forEach((k) => { const el = form.elements.namedItem(k) as HTMLInputElement | null; if (el && init.has(k)) el.value = init.get(k)!; });
+    form.querySelectorAll<HTMLInputElement>('[name=platform]').forEach((c) => { c.checked = init.getAll('platform').includes(c.value); });
+    form.addEventListener('input', () => apply());
+    form.addEventListener('submit', (e) => e.preventDefault());
+    q('[data-reset]').addEventListener('click', () => { form.reset(); apply(); form.querySelector('input')!.focus(); });
+    if (init.size) apply(false);
+
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('[data-cmp]')];
+    const tray = q<HTMLElement>('[data-tray]');
+    const names = Object.fromEntries(cards.map((c) => [c.dataset.brand!, c.dataset.name!]));
+    // 首页「加入对比」带 ?pick= 进入
+    init.getAll('pick').forEach((s) => { const b = boxes.find((x) => x.dataset.cmp === s); if (b) b.checked = true; });
+    const sync = () => {
+      const on = boxes.filter((b) => b.checked).map((b) => b.dataset.cmp!);
+      boxes.forEach((b) => { b.disabled = !b.checked && on.length >= 4; });
+      tray.hidden = on.length === 0;
+      q('[data-tray-text]').textContent = `已选 ${on.length} 家：${on.map((s) => names[s]).join('、')}。${on.length < 2 ? '再选 1 家即可对比' : on.length === 4 ? '已达上限' : '最多 4 家'}`;
+      const link = q<HTMLAnchorElement>('[data-tray-link]');
+      link.href = `/compare/?b=${on.join(',')}`; link.hidden = on.length < 2;
+    };
+    boxes.forEach((b) => b.addEventListener('change', sync)); sync();
+    q('[data-tray-clear]').addEventListener('click', () => { boxes.forEach((b) => (b.checked = false)); sync(); form.querySelector('input')!.focus(); });
+  });
+</script>

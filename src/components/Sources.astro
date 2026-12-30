@@ -1,0 +1,8 @@
+---
+interface Props { items: { name: string; url: string }[] }
+const { items } = Astro.props;
+---
+<section class="sources" id="sources">
+  <h2>参考来源</h2>
+  <ul>{items.map((s) => <li><a href={s.url}>{s.name}</a></li>)}</ul>
+</section>

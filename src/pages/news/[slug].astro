@@ -1,0 +1,37 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import { categories } from '../../data/events';
+import { SITE, iso, zhDate } from '../../lib/site';
+import { article } from '../../lib/schema';
+export async function getStaticPaths() {
+  const all = (await getCollection('news')).sort((a, b) => b.data.eventDate.localeCompare(a.data.eventDate));
+  return all.map((n, i) => ({ params: { slug: n.id }, props: { n, more: [all[(i + 1) % all.length], all[(i + 2) % all.length]] } }));
+}
+const { n, more } = Astro.props as { n: CollectionEntry<'news'>; more: CollectionEntry<'news'>[] };
+const { Content } = await render(n);
+const pub = iso(n.data.published), mod = iso(n.data.updated ?? n.data.published);
+const year = n.data.eventDate.slice(0, 4);
+---
+<Base title={n.data.title} description={n.data.description} og="chronicle" type="article" published={pub} modified={mod}
+  crumbs={[{ href: '/news/', label: '资讯' }, { label: n.data.title.split('：')[0]! }]}
+  schema={[article({ path: `/news/${n.id}/`, headline: n.data.title, description: n.data.description, published: pub, modified: mod, og: 'chronicle', type: 'NewsArticle' })]}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 style="font-size:clamp(1.8rem,1.2rem + 2.1vw,2.75rem)">{n.data.title}</h1>
+      <p class="byline"><span>事件日期：{zhDate(n.data.eventDate)}</span><span>本站发布：{pub}</span><span>作者：<a href="/author/">{SITE.byline}</a></span><span>{categories[n.data.category]}</span></p>
+    </header>
+    <article class="prose" style="max-width:760px">
+      <Content />
+      <h2>相关记录</h2>
+      <ul>
+        <li><a href={`/chronicle/#y-${n.data.eventId}`}>在 {year} 年时间轴中查看</a></li>
+        {more.map((m) => <li><a href={`/news/${m.id}/`}>{m.data.title}</a></li>)}
+      </ul>
+      <Sources items={n.data.sources} />
+        <AuthorCard />
+    </article>
+  </div>
+</Base>

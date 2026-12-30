@@ -1,0 +1,542 @@
+{
+  "generatedAt": "2026-12-30T08:42:03.771Z",
+  "pages": 55,
+  "indexable": 53,
+  "sitemapUrls": 53,
+  "internalLinks": 2624,
+  "errors": [],
+  "warnings": [],
+  "topSimilarBrandPages": [
+    [
+      0.505,
+      "/airports/flashleap/",
+      "/airports/kuajieyun/"
+    ],
+    [
+      0.499,
+      "/airports/firefly/",
+      "/airports/flashleap/"
+    ],
+    [
+      0.497,
+      "/airports/civetnet/",
+      "/airports/onlyrabbit/"
+    ],
+    [
+      0.496,
+      "/airports/flashleap/",
+      "/airports/quanqiuyun/"
+    ],
+    [
+      0.494,
+      "/airports/flashleap/",
+      "/airports/sogoyun/"
+    ]
+  ],
+  "topSimilarOther": [
+    [
+      0.414,
+      "/",
+      "/chronicle/"
+    ],
+    [
+      0.366,
+      "/airports/",
+      "/compare/"
+    ],
+    [
+      0.346,
+      "/author/",
+      "/changelog/"
+    ],
+    [
+      0.292,
+      "/",
+      "/airports/"
+    ],
+    [
+      0.28,
+      "/airports/",
+      "/airports/lightspeed/"
+    ]
+  ],
+  "routes": [
+    {
+      "url": "/",
+      "title": "代理专区 ProxyZone｜网络代理资讯、机场推荐与年度观察",
+      "h1": "网络代理资讯、机场推荐与年度观察",
+      "descLength": 71,
+      "chars": 6720,
+      "htmlKB": 49.6,
+      "inbound": 161
+    },
+    {
+      "url": "/about/",
+      "title": "关于代理专区 ProxyZone",
+      "h1": "关于代理专区",
+      "descLength": 71,
+      "chars": 512,
+      "htmlKB": 8.9,
+      "inbound": 54
+    },
+    {
+      "url": "/airports/",
+      "title": "2027 机场推荐与品牌资料库｜代理专区",
+      "h1": "机场推荐与品牌资料库",
+      "descLength": 74,
+      "chars": 33747,
+      "htmlKB": 171.5,
+      "inbound": 157
+    },
+    {
+      "url": "/author/",
+      "title": "作者编辑：啊旺，网络代理顾问｜代理专区",
+      "h1": "作者编辑：啊旺",
+      "descLength": 76,
+      "chars": 3023,
+      "htmlKB": 19.4,
+      "inbound": 199
+    },
+    {
+      "url": "/changelog/",
+      "title": "资料更新记录｜代理专区",
+      "h1": "资料更新记录",
+      "descLength": 63,
+      "chars": 585,
+      "htmlKB": 9.3,
+      "inbound": 65
+    },
+    {
+      "url": "/chronicle/",
+      "title": "网络代理年度观察与事件档案｜代理专区",
+      "h1": "网络代理年度观察",
+      "descLength": 74,
+      "chars": 3610,
+      "htmlKB": 25,
+      "inbound": 125
+    },
+    {
+      "url": "/clash-airports/",
+      "title": "Clash 机场推荐与订阅兼容性指南｜代理专区",
+      "h1": "Clash 机场与订阅选购",
+      "descLength": 70,
+      "chars": 2375,
+      "htmlKB": 18,
+      "inbound": 62
+    },
+    {
+      "url": "/compare/",
+      "title": "代理品牌与套餐对比｜代理专区",
+      "h1": "代理品牌对比",
+      "descLength": 75,
+      "chars": 5782,
+      "htmlKB": 36.1,
+      "inbound": 80
+    },
+    {
+      "url": "/disclosure/",
+      "title": "编辑推荐与推广关系声明｜代理专区",
+      "h1": "推广关系与编辑透明度",
+      "descLength": 61,
+      "chars": 713,
+      "htmlKB": 11.3,
+      "inbound": 107
+    },
+    {
+      "url": "/free-nodes/",
+      "title": "免费节点指南：来源判断、风险与使用边界｜代理专区",
+      "h1": "免费节点：先辨别来源和风险",
+      "descLength": 62,
+      "chars": 1379,
+      "htmlKB": 14,
+      "inbound": 61
+    },
+    {
+      "url": "/guides/",
+      "title": "网络代理知识百科与使用指南｜代理专区",
+      "h1": "网络代理知识百科",
+      "descLength": 72,
+      "chars": 1026,
+      "htmlKB": 11.7,
+      "inbound": 124
+    },
+    {
+      "url": "/ladder/",
+      "title": "梯子推荐与网络连接工具选购指南｜代理专区",
+      "h1": "梯子推荐与选购指南",
+      "descLength": 65,
+      "chars": 1499,
+      "htmlKB": 14.8,
+      "inbound": 57
+    },
+    {
+      "url": "/methodology/",
+      "title": "品牌资料、测试与编辑推荐方法｜代理专区",
+      "h1": "资料与评估方法",
+      "descLength": 53,
+      "chars": 958,
+      "htmlKB": 10.3,
+      "inbound": 84
+    },
+    {
+      "url": "/news/",
+      "title": "网络代理资讯与技术动态｜代理专区",
+      "h1": "网络代理资讯",
+      "descLength": 68,
+      "chars": 1020,
+      "htmlKB": 10.2,
+      "inbound": 116
+    },
+    {
+      "url": "/nodes/",
+      "title": "机场节点是什么？线路、延迟和稳定性解析｜代理专区",
+      "h1": "机场节点与线路知识",
+      "descLength": 71,
+      "chars": 2159,
+      "htmlKB": 17.8,
+      "inbound": 82
+    },
+    {
+      "url": "/proxy/",
+      "title": "网络代理是什么？原理、类型与使用边界｜代理专区",
+      "h1": "网络代理是什么？",
+      "descLength": 79,
+      "chars": 1928,
+      "htmlKB": 18.2,
+      "inbound": 116
+    },
+    {
+      "url": "/proxy-tools/",
+      "title": "代理工具指南：按系统、协议与用途选择｜代理专区",
+      "h1": "代理工具指南",
+      "descLength": 82,
+      "chars": 2496,
+      "htmlKB": 17.9,
+      "inbound": 142
+    },
+    {
+      "url": "/vpn/",
+      "title": "VPN 推荐与选购指南：功能、隐私与价格｜代理专区",
+      "h1": "VPN 推荐与选购指南",
+      "descLength": 82,
+      "chars": 1714,
+      "htmlKB": 15,
+      "inbound": 60
+    },
+    {
+      "url": "/airports/breezenet/",
+      "title": "微风网络资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "微风网络服务资料档案",
+      "descLength": 86,
+      "chars": 2612,
+      "htmlKB": 19,
+      "inbound": 23
+    },
+    {
+      "url": "/airports/civetnet/",
+      "title": "灵猫网络资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "灵猫网络服务资料档案",
+      "descLength": 98,
+      "chars": 1793,
+      "htmlKB": 16.1,
+      "inbound": 11
+    },
+    {
+      "url": "/airports/dalaoyun/",
+      "title": "大佬云资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "大佬云服务资料档案",
+      "descLength": 88,
+      "chars": 2290,
+      "htmlKB": 18.2,
+      "inbound": 14
+    },
+    {
+      "url": "/airports/firefly/",
+      "title": "Firefly资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "Firefly服务资料档案",
+      "descLength": 89,
+      "chars": 1914,
+      "htmlKB": 16.2,
+      "inbound": 12
+    },
+    {
+      "url": "/airports/flashleap/",
+      "title": "闪跃资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "闪跃服务资料档案",
+      "descLength": 84,
+      "chars": 1695,
+      "htmlKB": 15.5,
+      "inbound": 9
+    },
+    {
+      "url": "/airports/flycat/",
+      "title": "飞猫云资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "飞猫云服务资料档案",
+      "descLength": 97,
+      "chars": 2180,
+      "htmlKB": 17.7,
+      "inbound": 12
+    },
+    {
+      "url": "/airports/flyv/",
+      "title": "飞V资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "飞V服务资料档案",
+      "descLength": 90,
+      "chars": 2585,
+      "htmlKB": 19.7,
+      "inbound": 11
+    },
+    {
+      "url": "/airports/kuajieyun/",
+      "title": "跨界云资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "跨界云服务资料档案",
+      "descLength": 104,
+      "chars": 1845,
+      "htmlKB": 16,
+      "inbound": 10
+    },
+    {
+      "url": "/airports/lightspeed/",
+      "title": "光速云资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "光速云服务资料档案",
+      "descLength": 97,
+      "chars": 2252,
+      "htmlKB": 17.8,
+      "inbound": 11
+    },
+    {
+      "url": "/airports/lingdongyun/",
+      "title": "灵动云资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "灵动云服务资料档案",
+      "descLength": 91,
+      "chars": 2776,
+      "htmlKB": 20.7,
+      "inbound": 18
+    },
+    {
+      "url": "/airports/muguang/",
+      "title": "暮光加速资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "暮光加速服务资料档案",
+      "descLength": 87,
+      "chars": 2400,
+      "htmlKB": 19.4,
+      "inbound": 18
+    },
+    {
+      "url": "/airports/onlyrabbit/",
+      "title": "唯兔云资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "唯兔云服务资料档案",
+      "descLength": 101,
+      "chars": 2226,
+      "htmlKB": 17.6,
+      "inbound": 11
+    },
+    {
+      "url": "/airports/quanqiuyun/",
+      "title": "全球云资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "全球云服务资料档案",
+      "descLength": 97,
+      "chars": 2107,
+      "htmlKB": 17.6,
+      "inbound": 11
+    },
+    {
+      "url": "/airports/shenxing/",
+      "title": "神行加速资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "神行加速服务资料档案",
+      "descLength": 89,
+      "chars": 2255,
+      "htmlKB": 17.5,
+      "inbound": 12
+    },
+    {
+      "url": "/airports/sogoyun/",
+      "title": "Sogo云资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "Sogo云服务资料档案",
+      "descLength": 99,
+      "chars": 2053,
+      "htmlKB": 16.9,
+      "inbound": 11
+    },
+    {
+      "url": "/airports/stardream/",
+      "title": "星岛梦资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "星岛梦服务资料档案",
+      "descLength": 91,
+      "chars": 2062,
+      "htmlKB": 17.2,
+      "inbound": 10
+    },
+    {
+      "url": "/airports/tiziyun/",
+      "title": "梯子云资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "梯子云服务资料档案",
+      "descLength": 85,
+      "chars": 2629,
+      "htmlKB": 20,
+      "inbound": 16
+    },
+    {
+      "url": "/airports/wavenet/",
+      "title": "浪网资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "浪网服务资料档案",
+      "descLength": 85,
+      "chars": 2420,
+      "htmlKB": 19.4,
+      "inbound": 10
+    },
+    {
+      "url": "/airports/wuyoulink/",
+      "title": "无忧连接资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "无忧连接服务资料档案",
+      "descLength": 103,
+      "chars": 2426,
+      "htmlKB": 18.3,
+      "inbound": 9
+    },
+    {
+      "url": "/airports/yinxingren/",
+      "title": "隐形人资料档案：套餐、客户端与更新时间｜代理专区",
+      "h1": "隐形人服务资料档案",
+      "descLength": 86,
+      "chars": 2379,
+      "htmlKB": 19.3,
+      "inbound": 14
+    },
+    {
+      "url": "/chronicle/2026/",
+      "title": "2026 年网络代理年度观察：融合、迁移与 ECH 标准｜代理专区",
+      "h1": "2026 年网络代理年度观察",
+      "descLength": 72,
+      "chars": 1657,
+      "htmlKB": 15,
+      "inbound": 2
+    },
+    {
+      "url": "/guides/choose-proxy-service/",
+      "title": "机场套餐怎么选：实际付款、流量刷新、兼容性与售后｜代理专区",
+      "h1": "机场套餐怎么选：实际付款、流量刷新、兼容性与售后",
+      "descLength": 58,
+      "chars": 1686,
+      "htmlKB": 15.2,
+      "inbound": 36
+    },
+    {
+      "url": "/guides/clash-client-and-subscription/",
+      "title": "Clash、机场和订阅链接分别是什么？新手常见的概念混淆｜代理专区",
+      "h1": "Clash、机场和订阅链接分别是什么？新手常见的概念混淆",
+      "descLength": 66,
+      "chars": 1555,
+      "htmlKB": 14.5,
+      "inbound": 10
+    },
+    {
+      "url": "/guides/free-node-source-check/",
+      "title": "看到免费节点时，先检查这几个来源与隐私问题｜代理专区",
+      "h1": "看到免费节点时，先检查这几个来源与隐私问题",
+      "descLength": 63,
+      "chars": 1568,
+      "htmlKB": 14.8,
+      "inbound": 9
+    },
+    {
+      "url": "/guides/how-proxy-requests-work/",
+      "title": "一条网络请求如何经过代理服务器？从浏览器讲清转发路径｜代理专区",
+      "h1": "一条网络请求如何经过代理服务器？从浏览器讲清转发路径",
+      "descLength": 71,
+      "chars": 1907,
+      "htmlKB": 15.4,
+      "inbound": 10
+    },
+    {
+      "url": "/guides/latency-throughput-stability/",
+      "title": "机场节点的延迟、带宽与稳定性如何理解？｜代理专区",
+      "h1": "机场节点的延迟、带宽与稳定性如何理解？",
+      "descLength": 65,
+      "chars": 1574,
+      "htmlKB": 14.5,
+      "inbound": 34
+    },
+    {
+      "url": "/guides/proxy-tools-by-platform/",
+      "title": "Windows、macOS、Android、iOS 怎么比较代理工具？｜代理专区",
+      "h1": "Windows、macOS、Android、iOS 怎么比较代理工具？",
+      "descLength": 61,
+      "chars": 1835,
+      "htmlKB": 14.6,
+      "inbound": 7
+    },
+    {
+      "url": "/guides/reading-proxy-industry-archives/",
+      "title": "如何阅读网络代理行业动态：区分项目发布、品牌公告和独立记录｜代理专区",
+      "h1": "如何阅读网络代理行业动态：区分项目发布、品牌公告和独立记录",
+      "descLength": 63,
+      "chars": 1657,
+      "htmlKB": 14.9,
+      "inbound": 6
+    },
+    {
+      "url": "/guides/vpn-vs-proxy/",
+      "title": "代理和 VPN 有哪些不同？从流量范围、加密与隐私看选择｜代理专区",
+      "h1": "代理和 VPN 有哪些不同？从流量范围、加密与隐私看选择",
+      "descLength": 63,
+      "chars": 1559,
+      "htmlKB": 14.4,
+      "inbound": 11
+    },
+    {
+      "url": "/news/clash-verge-rev-2-6-0/",
+      "title": "Clash Verge Rev 2.6.0：修复全局模式未走代理，订阅下载设上限｜代理专区",
+      "h1": "Clash Verge Rev 2.6.0：修复全局模式未走代理，订阅下载设上限",
+      "descLength": 116,
+      "chars": 1010,
+      "htmlKB": 12.2,
+      "inbound": 10
+    },
+    {
+      "url": "/news/hysteria-2-14-0/",
+      "title": "Hysteria 2.14.0：ACL 规则改用表达式，旧语法暂时保留｜代理专区",
+      "h1": "Hysteria 2.14.0：ACL 规则改用表达式，旧语法暂时保留",
+      "descLength": 92,
+      "chars": 970,
+      "htmlKB": 12,
+      "inbound": 7
+    },
+    {
+      "url": "/news/openvpn-2-7-0/",
+      "title": "OpenVPN 2.7.0 发布：Windows 驱动更换，服务端可同时监听多个端口｜代理专区",
+      "h1": "OpenVPN 2.7.0 发布：Windows 驱动更换，服务端可同时监听多个端口",
+      "descLength": 91,
+      "chars": 927,
+      "htmlKB": 11.6,
+      "inbound": 7
+    },
+    {
+      "url": "/news/rfc-9849-ech/",
+      "title": "ECH 成为 RFC 9849：它隐藏什么，又不隐藏什么｜代理专区",
+      "h1": "ECH 成为 RFC 9849：它隐藏什么，又不隐藏什么",
+      "descLength": 88,
+      "chars": 956,
+      "htmlKB": 11.8,
+      "inbound": 8
+    },
+    {
+      "url": "/news/sing-box-1-14-0/",
+      "title": "sing-box 1.14.0：代理平台开始接入传统 VPN 协议｜代理专区",
+      "h1": "sing-box 1.14.0：代理平台开始接入传统 VPN 协议",
+      "descLength": 98,
+      "chars": 956,
+      "htmlKB": 11.6,
+      "inbound": 8
+    },
+    {
+      "url": "/news/v2rayn-8-0-0/",
+      "title": "v2rayN 8.0.0：加入 WebUI，正式版标记仍需留意｜代理专区",
+      "h1": "v2rayN 8.0.0：加入 WebUI，正式版标记仍需留意",
+      "descLength": 96,
+      "chars": 932,
+      "htmlKB": 11.8,
+      "inbound": 8
+    }
+  ]
+}

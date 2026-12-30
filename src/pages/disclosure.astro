@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { brands, picks, relationLabel } from '../lib/brands';
+---
+<Base title="编辑推荐与推广关系声明" crumbs={[{ label: '推广关系声明' }]}
+  description="代理专区的商业关系：收录的品牌均为推广合作，外部链接是推广链接，购买可能为本站带来佣金。本页说明这些关系如何影响推荐顺序。">
+  <div class="wrap">
+    <header class="page-head"><h1>推广关系与编辑透明度</h1><p>读者通过本站链接购买时，本站可能获得收入。请在知道这一点的前提下阅读推荐内容。</p></header>
+    <article class="prose" style="max-width:760px">
+      <h2>所有品牌都是推广合作</h2>
+      <p class="notice">本站收录的 {brands.length} 家品牌，包括编辑精选中的{picks.map((b) => b.displayName).join('、')}，与本站均为推广合作关系。你通过品牌链接购买后，本站可能获得佣金。</p>
+      <p>品牌链接统一标注「推广链接」，并带有 <code>sponsored</code> 与 <code>nofollow</code> 属性。编辑精选的名单与顺序由站长指定，不是独立测试的结论。</p>
+      <p>本站没有核实所列品牌之间是否存在共同运营或其他关联关系。部分品牌的套餐结构相近，如果你希望分散风险，不要假设名称不同就代表运营方不同。</p>
+      <h2>商业关系影响了什么</h2>
+      <ul>
+        <li><strong>影响：</strong>编辑精选的三个席位与顺序，即{picks.map((b) => b.displayName).join('、')}。</li>
+        <li><strong>不影响：</strong>价格、流量、退款规则等字段的录入。数据矛盾和不适合的情况同样写在档案页。</li>
+        <li><strong>不影响：</strong>数值排序。按价格或流量排序时，不会把合作品牌强制放在前面。</li>
+      </ul>
+      <p>本站收录的品牌都有推广关系，因此这份名单不能代表整个市场，没有收录也不表示某个服务不好。</p>
+      <h2>没有推广关系的内容</h2>
+      <p>代理工具目录中的客户端，以及 VPN 专题中的 Mullvad 与 Proton VPN，链接直接指向官方页面，本站不从中获得佣金。</p>
+      <h2>逐家关系列表</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="品牌商业关系表"><table class="grid-table" style="min-width:0"><thead><tr><th scope="col">品牌</th><th scope="col">与本站的关系</th><th scope="col">编辑精选</th></tr></thead>
+        <tbody>{brands.map((b) => <tr><th scope="row"><a href={`/airports/${b.slug}/`}>{b.displayName}</a></th><td>{relationLabel(b)}</td><td>{b.ed.pick ? `第 ${b.ed.pick.order} 位` : '否'}</td></tr>)}</tbody></table></div>
+      <p>推荐依据与测试口径见<a href="/methodology/">资料与评估方法</a>。关系发生变化时，会同时更新本页与<a href="/changelog/">更新记录</a>。</p>
+    </article>
+  </div>
+</Base>

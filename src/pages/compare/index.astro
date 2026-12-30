@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { brands, picks } from '../../lib/brands';
+import { rows } from '../../lib/compare';
+---
+<Base title="代理品牌与套餐对比" og="airports" crumbs={[{ href: '/airports/', label: '机场推荐' }, { label: '代理品牌对比' }]}
+  description={`选择 2 到 4 家代理品牌并排比较：实际付款金额、300 GB 上下的月付、付款周期、平台、协议、退款与测试记录，共 ${rows.length} 项，缺失字段标为待核实。`}>
+  <div class="wrap">
+    <header class="page-head"><h1>代理品牌对比</h1><p>选择 2 到 4 家并排查看。「300 GB 上下的月付」一行用相近流量比较价格，比直接看最低价更公平。选择会写入网址，可以直接分享。</p></header>
+    <form class="filters js-only" data-pick>
+      <fieldset class="chips"><legend>选择品牌</legend>{brands.map((b) => <label class="chip"><input type="checkbox" value={b.slug} checked={!!b.ed.pick} /><span>{b.displayName}</span></label>)}</fieldset>
+      <p class="small muted" aria-live="polite" data-msg></p>
+    </form>
+    <h2 class="vh">对比表</h2>
+    <div class="scroll" style="margin-top:22px" tabindex="0" role="region" aria-label="品牌对比表，可横向滚动">
+      <table class="grid-table cmp">
+        <thead><tr><th scope="col">字段</th>{brands.map((b) => <th scope="col" data-col={b.slug}><a href={`/airports/${b.slug}/`}>{b.displayName}</a></th>)}</tr></thead>
+        <tbody>{rows.map(([label, get]) => <tr><th scope="row">{label}</th>{brands.map((b) => <td data-col={b.slug}>{get(b)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <section class="prose" style="max-width:820px;padding-top:48px">
+      <h2>读这张表时要注意什么</h2>
+      <ul>
+        <li>金额都是实际付款额，没有使用年付折算。「最低年付总额」多为每月几十 GB 的年付小包，和周期套餐不是同一类商品。</li>
+        <li>线路、协议与节点数是品牌标注。相同的名称不代表相同的线路质量。</li>
+        <li>测试记录来自不同时间、地点和方法，因此只标明类型和日期，不做速度排名。具体数值与条件在各档案页查看。</li>
+        <li>所有品牌与本站均为推广合作关系。默认显示的是编辑精选三家：{picks.map((b) => b.displayName).join('、')}。</li>
+      </ul>
+      <p>需要按平台或预算缩小范围，可以先回到<a href="/airports/">品牌资料库</a>筛选。对价格口径不熟悉，请看<a href="/guides/choose-proxy-service/">机场套餐怎么选</a>。</p>
+    </section>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-pick]')!;
+  const boxes = [...form.querySelectorAll<HTMLInputElement>('input')];
+  const msg = form.querySelector('[data-msg]')!;
+  const cells = [...document.querySelectorAll<HTMLElement>('[data-col]')];
+  const render = (write = true) => {
+    const on = boxes.filter((b) => b.checked).map((b) => b.value);
+    boxes.forEach((b) => { b.disabled = (!b.checked && on.length >= 4) || (b.checked && on.length <= 2); });
+    cells.forEach((c) => { c.hidden = !on.includes(c.dataset.col!); });
+    msg.textContent = `已选 ${on.length} 家。${on.length >= 4 ? '已达上限，先取消一家再选其他。' : on.length <= 2 ? '至少保留 2 家。' : ''}`;
+    if (write) history.replaceState(null, '', `/compare/?b=${on.join(',')}`);
+  };
+  const want = (new URLSearchParams(location.search).get('b') ?? '').split(',').filter((s) => boxes.some((b) => b.value === s)).slice(0, 4);
+  if (want.length >= 2) boxes.forEach((b) => { b.checked = want.includes(b.value); });
+  boxes.forEach((b) => b.addEventListener('change', () => render()));
+  render(false);
+</script>
