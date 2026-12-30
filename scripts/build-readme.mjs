@@ -29,10 +29,12 @@ const news = matter('news').sort((a, b) => b.eventDate.localeCompare(a.eventDate
 const guides = matter('guides').sort((a, b) => a.order - b.order);
 const recent = events.filter((e) => e.category !== 'brand' && !e.newsSlug).sort((a, b) => b.eventDate.localeCompare(a.eventDate)).slice(0, 4);
 
+// 不用等宽字体：GitHub 上小写字母 l 会显示得像数字 1
+const code = (c) => `**${c}**${/^l.\d+$/.test(c) ? '（首位是小写字母 L）' : ''}`;
 const coupon = (b) => {
   const c = b.coupon;
   if (!c.code) return '资料中没有优惠码';
-  return [`\`${c.code}\`（${(c.discount ?? '').replace(/（.*）/, '')}）`, c.appliesTo && `适用于${c.appliesTo}`, c.excludes && `不适用于${c.excludes}`, c.limit].filter(Boolean).join('；');
+  return [`${code(c.code)}（${(c.discount ?? '').replace(/（.*）/, '')}）`, c.appliesTo && `适用于${c.appliesTo}`, c.excludes && `不适用于${c.excludes}`, c.limit].filter(Boolean).join('；');
 };
 const pick = (b) => `### ${b.ed.pick.order}. ${b.displayName}
 
@@ -89,7 +91,7 @@ ${picks.map(pick).join('\n')}
 
 按资料导入顺序排列，不代表名次。点品牌名可查看完整套餐、线路和客服信息。
 
-${table(['品牌', '最低月付', '最低年付总额', '优惠码', '退款', '推广链接'], others.map((b) => [link(b.displayName, `/airports/${b.slug}/`), price(cheapest(b, '月付', ['cycle'])), price(cheapest(b, '年付', ['cycle', 'annual-pack'])), b.coupon.code ? `\`${b.coupon.code}\`` : '无', refund[b.ed.refund], buy(b)]))}
+${table(['品牌', '最低月付', '最低年付总额', '优惠码', '退款', '推广链接'], others.map((b) => [link(b.displayName, `/airports/${b.slug}/`), price(cheapest(b, '月付', ['cycle'])), price(cheapest(b, '年付', ['cycle', 'annual-pack'])), b.coupon.code ? code(b.coupon.code) : '无', refund[b.ed.refund], buy(b)]))}
 
 优惠码大多只适用于部分套餐或新用户，资料没有注明有效期，付款前请在结算页确认折扣生效。需要并排比较，可以使用${link('套餐对比', '/compare/')}。
 

@@ -56,7 +56,7 @@
 - **线路与协议：** IEPL 专线 + BGP 智能调度，穿云套餐为 IPLC 专线；Shadowsocks
 - **节点：** 香港 20、台湾 10、日本 10、新加坡 10、美国 10
 - **客户端：** Windows、macOS、Android、iOS
-- **优惠码：** `ld888`（8 折）；适用于拂风、驭浪、破晓、凌霄四档周期套餐（含长周期）；不适用于穿云、不限时流量包、至尊私人定制
+- **优惠码：** **ld888**（首位是小写字母 L）（8 折）；适用于拂风、驭浪、破晓、凌霄四档周期套餐（含长周期）；不适用于穿云、不限时流量包、至尊私人定制
 - **付款：** 支付宝、USDT；微信支付需联系客服咨询
 - **退款：** 可申请退款与升级补差价，具体条件以平台指引为准
 - **购买前留意：** 订阅链接不在用户中心显示，要用 Clash 得先找客服领取。没有免费试用，退款的具体条件没有列出。
@@ -78,7 +78,7 @@
 - **线路与协议：** BGP 智能路由 + IPLC 专线出口；VLESS
 - **节点：** 香港 20、台湾 10、日本 10、新加坡 10、美国 10
 - **客户端：** Windows、macOS、Android、iOS
-- **优惠码：** `mm88`（8 折）；适用于周期套餐；不适用于年付轻量版
+- **优惠码：** **mm88**（8 折）；适用于周期套餐；不适用于年付轻量版
 - **付款：** 支付宝；微信、USDT 需联系客服
 - **退款：** 提供退款，具体条件请先询问客服
 - **购买前留意：** 微信和 USDT 付款要先联系客服。台湾 10 个节点在站长提供的延迟快照中全部超时，常用台湾的人应先月付确认。
@@ -99,7 +99,7 @@
 - **线路与协议：** 全 IPLC 专线；VLESS
 - **节点：** 香港 14、日本 14、新加坡 10、美国 10、台湾 5
 - **客户端：** Windows、macOS、Android、iOS
-- **优惠码：** `weifeng90`（9 折）；适用于乘风、破风、御风；不适用于清风、微风·不限时、信风·不限时、长风·不限时
+- **优惠码：** **weifeng90**（9 折）；适用于乘风、破风、御风；不适用于清风、微风·不限时、信风·不限时、长风·不限时
 - **付款：** 支付宝、微信、USDT
 - **退款：** 不支持退款
 - **购买前留意：** 不支持退款，不宜第一单就买年付。台湾只有 5 个节点，常用台湾的人选择较少。
@@ -112,23 +112,23 @@
 
 | 品牌 | 最低月付 | 最低年付总额 | 优惠码 | 退款 | 推广链接 |
 | --- | --- | --- | --- | --- | --- |
-| [飞猫云](https://proxyzone.blog/airports/flycat/) | ¥25，150 GB/月 | ¥84，50 GB/月 | `flycat888` | 需先问客服 | [前往购买](https://flycat1.flycatvipaff.cc/#/?code=Sy0560Tc) |
-| [大佬云](https://proxyzone.blog/airports/dalaoyun/) | ¥19.99，120 GB/月 | ¥96，60 GB/月 | `dly888` | 需先问客服 | [前往购买](https://a01vipaff.dalaoyunaff.com/#/?code=VNBNRLZL) |
-| [飞V](https://proxyzone.blog/airports/flyv/) | ¥25，150 GB/月 | ¥99，65 GB/月 | `fly20` | 需先问客服 | [前往购买](https://varnexa.flyvaff.com/#/?code=RQu8TVtE) |
-| [浪网](https://proxyzone.blog/airports/wavenet/) | ¥30，150 GB/月 | ¥119，80 GB/月 | `lw888` | 需先问客服 | [前往购买](https://varnexa.wavenetaff.com/#/?code=auP9Tve0) |
-| [隐形人](https://proxyzone.blog/airports/yinxingren/) | ¥24，144 GB/月 | ¥109，80 GB/月 | `yxr888` | 写明可申请 | [前往购买](https://varnexa.invisibleaff.com/#/?code=EK3xs9ZO) |
-| [梯子云](https://proxyzone.blog/airports/tiziyun/) | ¥25，125 GB/月 | ¥89，60 GB/月 | `tzy888` | 需先问客服 | [前往购买](https://tiziy01.ladderaff.com/#/?code=LGBPYVFE) |
-| [无忧连接](https://proxyzone.blog/airports/wuyoulink/) | ¥25，160 GB/月 | ¥79，50 GB/月 | `wuyou666` | 需先问客服 | [前往购买](https://wep01.worryfreeaff.com/#/?code=FCliUHlf) |
-| [Firefly](https://proxyzone.blog/airports/firefly/) | ¥25，150 GB/月 | ¥96，60 GB/月 | `firefly` | 需先问客服 | [前往购买](https://vip02.fireflyaff.com/#/?code=xoDD1QBg) |
-| [全球云](https://proxyzone.blog/airports/quanqiuyun/) | ¥20，120 GB/月 | ¥99，59 GB/月 | `qq88` | 需先问客服 | [前往购买](https://n3oplhjnm.quanqiugttt1.club/#/?code=dNDKX0yU) |
-| [唯兔云](https://proxyzone.blog/airports/onlyrabbit/) | ¥19.9，150 GB/月 | ¥79.9，45 GB/月 | `rabbit` | 需先问客服 | [前往购买](https://fast.v2yunvipaff.com/#/?code=j6Rl9xQZ) |
-| [灵猫网络](https://proxyzone.blog/airports/civetnet/) | ¥25，150 GB/月 | ¥85，45 GB/月 | `lingmao` | 需先问客服 | [前往购买](https://vip02.civetaff.com/#/?code=V5tYYZpW) |
-| [跨界云](https://proxyzone.blog/airports/kuajieyun/) | ¥20，120 GB/月 | ¥96，60 GB/月 | `kuajie` | 需先问客服 | [前往购买](https://vip02.kuajieaff.com/#/?code=RRYaGiux) |
-| [闪跃](https://proxyzone.blog/airports/flashleap/) | ¥24，150 GB/月 | ¥96，60 GB/月 | `shanyue` | 需先问客服 | [前往购买](https://vip02.flashleapaff.com/#/?code=lD8lLXqy) |
-| [Sogo云](https://proxyzone.blog/airports/sogoyun/) | ¥25，150 GB/月 | ¥98，60 GB/月 | `SOGO10000` | 不支持 | [前往购买](https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM) |
-| [星岛梦](https://proxyzone.blog/airports/stardream/) | ¥25，150 GB/月 | ¥96，60 GB/月 | `nmw888` | 需先问客服 | [前往购买](https://vip05.xdmaffvip.com/#/?code=hwCvKvoe) |
-| [光速云](https://proxyzone.blog/airports/lightspeed/) | ¥25，168 GB/月 | ¥99，69 GB/月 | `AMM` | 需先问客服 | [前往购买](https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A) |
-| [神行加速](https://proxyzone.blog/airports/shenxing/) | ¥19.88，100 GB/月 | ¥96，60 GB/月 | `sx0077` | 需先问客服 | [前往购买](https://a01vipaff.shenxingaff.com/#/?code=jPcNagIs) |
+| [飞猫云](https://proxyzone.blog/airports/flycat/) | ¥25，150 GB/月 | ¥84，50 GB/月 | **flycat888** | 需先问客服 | [前往购买](https://flycat1.flycatvipaff.cc/#/?code=Sy0560Tc) |
+| [大佬云](https://proxyzone.blog/airports/dalaoyun/) | ¥19.99，120 GB/月 | ¥96，60 GB/月 | **dly888** | 需先问客服 | [前往购买](https://a01vipaff.dalaoyunaff.com/#/?code=VNBNRLZL) |
+| [飞V](https://proxyzone.blog/airports/flyv/) | ¥25，150 GB/月 | ¥99，65 GB/月 | **fly20** | 需先问客服 | [前往购买](https://varnexa.flyvaff.com/#/?code=RQu8TVtE) |
+| [浪网](https://proxyzone.blog/airports/wavenet/) | ¥30，150 GB/月 | ¥119，80 GB/月 | **lw888**（首位是小写字母 L） | 需先问客服 | [前往购买](https://varnexa.wavenetaff.com/#/?code=auP9Tve0) |
+| [隐形人](https://proxyzone.blog/airports/yinxingren/) | ¥24，144 GB/月 | ¥109，80 GB/月 | **yxr888** | 写明可申请 | [前往购买](https://varnexa.invisibleaff.com/#/?code=EK3xs9ZO) |
+| [梯子云](https://proxyzone.blog/airports/tiziyun/) | ¥25，125 GB/月 | ¥89，60 GB/月 | **tzy888** | 需先问客服 | [前往购买](https://tiziy01.ladderaff.com/#/?code=LGBPYVFE) |
+| [无忧连接](https://proxyzone.blog/airports/wuyoulink/) | ¥25，160 GB/月 | ¥79，50 GB/月 | **wuyou666** | 需先问客服 | [前往购买](https://wep01.worryfreeaff.com/#/?code=FCliUHlf) |
+| [Firefly](https://proxyzone.blog/airports/firefly/) | ¥25，150 GB/月 | ¥96，60 GB/月 | **firefly** | 需先问客服 | [前往购买](https://vip02.fireflyaff.com/#/?code=xoDD1QBg) |
+| [全球云](https://proxyzone.blog/airports/quanqiuyun/) | ¥20，120 GB/月 | ¥99，59 GB/月 | **qq88** | 需先问客服 | [前往购买](https://n3oplhjnm.quanqiugttt1.club/#/?code=dNDKX0yU) |
+| [唯兔云](https://proxyzone.blog/airports/onlyrabbit/) | ¥19.9，150 GB/月 | ¥79.9，45 GB/月 | **rabbit** | 需先问客服 | [前往购买](https://fast.v2yunvipaff.com/#/?code=j6Rl9xQZ) |
+| [灵猫网络](https://proxyzone.blog/airports/civetnet/) | ¥25，150 GB/月 | ¥85，45 GB/月 | **lingmao** | 需先问客服 | [前往购买](https://vip02.civetaff.com/#/?code=V5tYYZpW) |
+| [跨界云](https://proxyzone.blog/airports/kuajieyun/) | ¥20，120 GB/月 | ¥96，60 GB/月 | **kuajie** | 需先问客服 | [前往购买](https://vip02.kuajieaff.com/#/?code=RRYaGiux) |
+| [闪跃](https://proxyzone.blog/airports/flashleap/) | ¥24，150 GB/月 | ¥96，60 GB/月 | **shanyue** | 需先问客服 | [前往购买](https://vip02.flashleapaff.com/#/?code=lD8lLXqy) |
+| [Sogo云](https://proxyzone.blog/airports/sogoyun/) | ¥25，150 GB/月 | ¥98，60 GB/月 | **SOGO10000** | 不支持 | [前往购买](https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM) |
+| [星岛梦](https://proxyzone.blog/airports/stardream/) | ¥25，150 GB/月 | ¥96，60 GB/月 | **nmw888** | 需先问客服 | [前往购买](https://vip05.xdmaffvip.com/#/?code=hwCvKvoe) |
+| [光速云](https://proxyzone.blog/airports/lightspeed/) | ¥25，168 GB/月 | ¥99，69 GB/月 | **AMM** | 需先问客服 | [前往购买](https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A) |
+| [神行加速](https://proxyzone.blog/airports/shenxing/) | ¥19.88，100 GB/月 | ¥96，60 GB/月 | **sx0077** | 需先问客服 | [前往购买](https://a01vipaff.shenxingaff.com/#/?code=jPcNagIs) |
 
 优惠码大多只适用于部分套餐或新用户，资料没有注明有效期，付款前请在结算页确认折扣生效。需要并排比较，可以使用[套餐对比](https://proxyzone.blog/compare/)。
 
