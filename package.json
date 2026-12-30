@@ -9,6 +9,7 @@
   "scripts": {
     "import:brands": "node scripts/import-brands.mjs",
     "assets": "node scripts/build-assets.mjs",
+    "readme": "node scripts/build-readme.mjs",
     "validate": "node scripts/validate-data.mjs",
     "dev": "astro dev",
     "build": "node scripts/validate-data.mjs && astro build && node scripts/subset-fonts.mjs && node scripts/audit-dist.mjs",
